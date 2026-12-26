@@ -1,0 +1,77 @@
+#ctRoot{container:ct / inline-size;--ctpine:#113d31;--ctline:#dae5de;--cthint:#52675e;color:#182d26;text-align:left}
+#ctRoot .ctBody{display:grid;gap:17px;max-width:880px;margin:auto;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+#ctRoot .ctBody>*{min-width:0;margin:0}
+#ctRoot h3{font-size:21px;line-height:1.22;color:var(--ctpine);letter-spacing:-.035em;margin:0}
+#ctRoot p{font-size:15px;line-height:1.55;letter-spacing:normal;color:#42574d;margin:0}
+#ctRoot h3+p,#ctRoot .ctTag+p{margin-top:6px}
+#ctRoot .ctTag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--cthint)}
+#ctRoot .ctSw{display:flex;align-items:stretch;gap:3px;background:#f1f5f1;padding:4px;border-radius:14px;flex-wrap:wrap}
+#ctRoot .ctSw button{color:#52675e;flex:1 1 auto;border:1px solid transparent;background:transparent;letter-spacing:-.008em;white-space:normal;font-weight:600;font-size:14px;min-height:40px;padding:7px 12px;text-align:center;line-height:1.3;border-radius:10px}
+#ctRoot .ctSw button:hover{background:#e0ece2}
+#ctRoot .ctSw button[aria-pressed=true]{background:white;color:var(--ctpine);border-color:var(--ctline);box-shadow:0 1px 3px #113d3114}
+#ctRoot .ctResult,#ctRoot .ctTour,#ctRoot .ctPair{display:grid;grid-template-columns:1fr 1fr;align-items:center;border-radius:18px;gap:22px;background:#edf4ed;padding:23px}
+#ctRoot .ctResult{background:var(--ctpine);color:white;font-variant-numeric:tabular-nums}
+#ctRoot .ctResult small{font-size:14px;color:#ecf6ed}
+#ctRoot .ctResult b{display:block;font-size:clamp(32px,6cqw,52px);font-weight:600;letter-spacing:-.055em;line-height:1.25;margin:5px 0;color:#c6f680}
+#ctRoot .ctResult p{font-size:14px;color:#d7e5de}
+#ctRoot .ctRows{margin:0;font-size:14px}
+#ctRoot .ctRows>div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--ctline)}
+#ctRoot .ctRows>div:last-child{border:none}
+#ctRoot .ctResult .ctRows>div{border-color:#ffffff28}
+#ctRoot .ctRows dt{opacity:.88}
+#ctRoot .ctRows dd{text-align:right;font-weight:650;margin:0;font-variant-numeric:tabular-nums}
+#ctRoot .ctNote{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--ctline);border-radius:15px;padding:16px;background:#fff}
+#ctRoot .ctNote svg{margin-top:3px;color:var(--ctpine)}
+#ctRoot .ctNote p{margin-top:3px}
+#ctRoot .ctDisclosure summary{font-weight:600;cursor:pointer;color:var(--ctpine)}
+#ctRoot .ctRecord{padding:16px 18px;background:white;border-radius:14px;border:1px solid var(--ctline);box-shadow:0 3px 8px #19433108}
+#ctRoot .ctRecord>div:first-child{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--ctline);font-size:14px}
+#ctRoot .ctRecord span{margin-left:auto;border-radius:7px;font-size:12px;background:#e7f1e8;padding:3px 6px;color:var(--ctpine);font-weight:600}
+#ctRoot .ctEntries{background:#f0f4ef;padding:4px 10px;border-radius:9px;margin-top:7px}
+#ctRoot .ctEntries .ctRows{font-size:13px}
+#ctRoot .ctStory button,#ctRoot .ctDeep{display:flex;background:var(--ctpine);color:white;font-size:14px;padding:11px 16px;border-radius:11px;justify-self:start;font-weight:600;min-height:43px}
+#ctRoot .ctStory button{margin-top:15px}
+#ctRoot .ctStory button:hover,#ctRoot .ctDeep:hover{background:#1c5543}
+#ctRoot .ctDefinition{background:var(--ctpine);color:white;padding:22px;border-radius:16px}
+#ctRoot .ctDefinition>div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#ctRoot .ctDefinition h3{font-size:25px;color:#c6f680}
+#ctRoot .ctDefinition p{font-size:18px;color:white;margin-top:10px}
+#ctRoot .ctDefinition p[lang=fa]{text-align:right;line-height:1.9}
+#ctRoot .ctDefinition .ctSw{background:#ffffff15}
+#ctRoot .ctDefinition .ctSw button:not([aria-pressed=true]){color:white;background:transparent}
+#ctRoot .ctDefinition .ctSw button{font-size:13px;min-height:34px}
+#ctRoot .ctPair{align-items:start;background:transparent;padding:0}
+#ctRoot .ctQ p{color:var(--ctpine);font-size:17px;font-weight:500;line-height:1.5;margin-top:12px;border-left:3px solid #a9dc68;padding-left:12px}
+@container ct (max-width:610px){
+ #ctRoot .ctBody{gap:13px}
+ #ctRoot .ctResult,#ctRoot .ctPair,#ctRoot .ctTour{grid-template-columns:1fr;gap:14px}
+ #ctRoot .ctResult,#ctRoot .ctTour,#ctRoot .ctDefinition{padding:16px}
+ #ctRoot .ctResult .ctRows>div{padding:6px 0}
+ #ctRoot .ctSw button{padding:8px 6px;font-size:13px;min-height:42px}
+ #ctRoot .ctTour .ctRecord{padding:13px}
+ #ctRoot .ctStory button,#ctRoot .ctDeep{justify-self:stretch;width:100%}
+ #ctRoot .ctNote{padding:13px}
+ #ctRoot .ctPair{gap:10px}
+ #ctRoot h3{font-size:19px}
+ #ctRoot .ctRecord .ctRows{font-size:13px}
+}
+/* The same record by date */
+.ctForms:empty{display:none}
+.ctForms{margin-bottom:14px}
+.ctWhose{margin-bottom:12px}
+#ctRoot .skFold{margin:16px 0}
+#ctRoot .skTrail h3{margin-bottom:8px}
+#ctRoot .skTrail .skRows+h3{margin-top:20px}
+#ctRoot .skTrail h3.skHead{font-size:1.3rem;margin:16px 0}
+#ctRoot .skMixAsk,#ctRoot .skFold p[lang=fa]{margin-top:12px}
+#ctRoot .skStep button{min-height:46px;padding:9px 18px}
+
+/* Explain it back */
+.ctBack{border-top:1px solid var(--ctline)}
+#ctRoot .ctSay{border-bottom:1px solid var(--ctline)}
+#ctRoot .ctSay summary{padding:14px 0;font-size:16px;line-height:1.4;font-weight:600;color:var(--ctpine);cursor:pointer}
+#ctRoot .ctSay>div{padding:2px 0 18px}
+#ctRoot .ctSay p{font-size:15.5px;line-height:1.5}
+#ctRoot .ctSay>div>p+p{margin-top:10px}
+#ctRoot .ctSay>div>p>b{display:block;font-size:13.5px;color:#4a6459}
+#ctRoot .ctSay .skSees{margin:8px 0 0}

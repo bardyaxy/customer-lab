@@ -1,0 +1,131 @@
+#calcLab{max-width:1190px;font-variant-numeric:tabular-nums;--clPad:clamp(21px,2.2vw,32px)}
+#calcLab [hidden]{display:none!important}
+#calcLab .segments{flex-shrink:0}
+#calcLab .pagetop{margin-bottom:25px}
+#calcLab .clTools{display:flex;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:18px}
+#calcLab .clTools>.inline{margin-left:auto;padding:8px 0;min-height:38px}
+#calcLab .clPicker{display:flex;align-items:center;position:relative;min-width:265px;max-width:100%}
+#calcLab .clPicker svg{position:absolute;left:14px;pointer-events:none}
+#calcLab .clPicker svg:last-child{left:auto;right:14px}
+#calcLab select{width:100%;border:1px solid #dbe1d7;border-radius:11px;background:white;appearance:none;padding:12px 38px 12px 43px;color:var(--ink);font:inherit;letter-spacing:-.015em;font-weight:550;cursor:pointer;text-overflow:ellipsis}
+#calcLab .clInput:focus-within,#calcLab select:focus-visible{outline:3px solid #b6d6966b;border-color:#698c58}
+#calcLab .clGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:19px;align-items:stretch}
+#calcLab .clInputs,#calcLab .clTest,#calcLab .clOutput,#calcLab .clDone{padding:var(--clPad);border-radius:19px}
+#calcLab .clInputs,#calcLab .clOutput{display:flex;flex-direction:column}
+#calcLab .clInputs>p,#calcLab .clTest>p{margin-top:9px}
+#calcLab .clFields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:19px 17px;margin:24px 0}
+#calcLab .clField{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-width:0}
+#calcLab .clField>span:first-child{font-size:.925rem;font-weight:550;color:#384538;line-height:1.28}
+#calcLab .clMoney .clField:last-child{grid-column:1/-1}
+#calcLab .clInput{display:flex;align-items:center;background:#fafbf9;border:1px solid #dae2d7;border-radius:10px;overflow:hidden}
+#calcLab .clInput input{width:100%;font-size:1.085rem;line-height:1.4;font-weight:550;min-width:0;background:none;outline:none;border:0;padding:11px 13px;appearance:textfield;-moz-appearance:textfield}
+#calcLab .clInput input::-webkit-inner-spin-button,#calcLab .clInput input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#calcLab .clInput span{font-size:.875rem;color:#657262;padding-right:12px}
+#calcLab .clInput:has([aria-invalid=true]){border-color:#b04a2e}
+#calcLab #clError{color:#903719;font-size:.91rem;margin:-12px 0 13px}
+#calcLab .clReduction{margin-top:auto;border-top:1px solid var(--line);padding-top:19px;display:block}
+#calcLab .clReduction>span{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.95rem;font-weight:600}
+#calcLab .clReduction small{font-size:.81rem;font-weight:500;color:var(--quiet)}
+#calcLab #clPct{background:var(--palelime);color:#2b4619;padding:4px 9px;border-radius:8px}
+#calcLab #clRange{width:100%;margin:6px 0 0;height:29px;accent-color:#456b2c;cursor:pointer}
+#calcLab .clOutput{background:#20261f;color:#fbfcf9;justify-content:space-between;gap:22px;box-shadow:var(--shadow);min-width:0}
+#calcLab .clHeadline span{font-size:.975rem;font-weight:500;color:#e0e8dd}
+#calcLab .clHeadline strong{display:block;margin-top:7px;font-size:clamp(2.1rem,3vw,3rem);line-height:1.08;letter-spacing:-.048em;font-weight:600;overflow-wrap:anywhere}
+#calcLab dl,#calcLab dd{margin:0}
+#calcLab .clStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding:18px 0;border-top:1px solid #424b3f;border-bottom:1px solid #424b3f}
+#calcLab .clStats>div{display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+#calcLab dt{color:#c6cfbf;font-size:.885rem;line-height:1.35}
+#calcLab dd{font-size:1.19rem;letter-spacing:-.015em;font-weight:600;overflow-wrap:anywhere}
+#calcLab .clBarTitle,#calcLab .clLegend{display:flex;justify-content:space-between;gap:9px;line-height:1.45;font-size:.95rem}
+#calcLab .clBarTitle b,#calcLab .clLegend strong{overflow-wrap:anywhere}
+#calcLab .clBar{width:100%;height:15px;border-radius:7px;background:repeating-linear-gradient(-45deg,#737e70,#737e70 2px,#525f51 2px,#525f51 6px);overflow:hidden;margin:11px 0;display:flex;justify-content:flex-end}
+#calcLab .clBar span{display:block;background:var(--lime);transition:width .17s ease-out}
+#calcLab .clLegend{font-size:.89rem;color:#dce4d8;flex-wrap:wrap}
+#calcLab .clLegend span:last-child,#calcLab .clBottom b{color:var(--lime)}
+#calcLab .clOutput .clBottom{font-size:.97rem;color:#e2e9dd;line-height:1.48;overflow-wrap:anywhere}
+#calcLab .clMath{margin-top:16px;box-shadow:none;border-radius:13px}
+#calcLab .clMath summary{list-style:none;display:flex;align-items:center;gap:10px;font-size:.96rem;padding:17px 21px}
+#calcLab summary::-webkit-details-marker{display:none}
+#calcLab .clMath summary svg:last-child{margin-left:auto}
+#calcLab .clMath[open] summary svg:last-child{transform:rotate(180deg)}
+#calcLab #clSteps{padding:0 21px 19px}
+#calcLab #clSteps>div{border-top:1px solid var(--line);padding:11px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 26px;line-height:1.4}
+#calcLab #clSteps b{font-weight:600;overflow-wrap:anywhere}
+#calcLab #clSteps p{font-size:.89rem;margin-top:9px}
+#calcLab .clConversation{margin-top:31px}
+#calcLab #clSummary{margin-top:16px;padding:20px 23px;background:#ecf6df;border-radius:15px}
+#calcLab #clSummary h3{display:flex;align-items:center;gap:8px;font-size:.93rem}
+#calcLab #clSummary p{color:#304226;margin-top:8px;font-size:1.05rem}
+#calcLab .clOutput .clClient{display:flex;align-items:center;gap:12px}
+#calcLab .clClient p{color:#c6cfbf;font-size:.88rem;margin-top:3px}
+#calcLab blockquote{line-height:1.42;letter-spacing:-.017em;font-size:1.16rem}
+#calcLab .clFacts>div{display:flex;align-items:center;gap:12px;justify-content:space-between;border-top:1px solid #404c3d;padding:11px 0}
+#calcLab .clFacts>div:last-child{padding-bottom:0}
+#calcLab .clFacts dd{font-size:1.02rem}
+#calcLab .clFacts dt{font-size:.97rem}
+#calcLab .clRound{display:flex;gap:18px;align-items:center;color:var(--quiet);margin-bottom:23px;font-size:.915rem;font-weight:600}
+#calcLab progress{flex:1;min-width:0;height:7px;border:0;appearance:none;background:#edf0ec;border-radius:6px;overflow:hidden;accent-color:#6ea436}
+#calcLab progress::-webkit-progress-bar{background:#edf0ec}
+#calcLab progress::-webkit-progress-value{background:#83c341;border-radius:6px}
+#calcLab progress::-moz-progress-bar{background:#83c341}
+#calcLab #clForm{margin-top:21px}
+#calcLab #clForm .buttonbar{margin-top:15px;gap:20px}
+#calcLab #clResponse:not(:empty){margin-top:18px;background:#f0f6e8;border-radius:12px;padding:16px;line-height:1.4}
+#calcLab #clResponse strong{display:block}
+#calcLab #clResponse h3,#calcLab #clResponse p{margin:6px 0}
+#calcLab #clResponse .dark{margin-top:8px}
+#calcLab .clHint{font-size:.93rem;margin-top:15px}
+#calcLab .clDone{max-width:700px;margin:0 auto}
+#calcLab .clDone>*+*{margin-top:14px}
+#calcLab .clDone blockquote{background:var(--paper);border-radius:14px;padding:20px}
+@media(max-width:880px){
+ #calcLab .clGrid{gap:14px}
+ #calcLab .clFields{gap:15px 12px}
+ #calcLab .clInput input{padding:11px 9px}
+ #calcLab .clInput span{padding-right:9px}
+}
+@media(max-width:760px){
+ #calcLab{max-width:605px;--clPad:19px}
+ #calcLab .pagetop{display:block;margin-bottom:19px}
+ #calcLab .pagetop .segments{margin-top:17px;width:100%}
+ #calcLab .clGrid{grid-template-columns:minmax(0,1fr)}
+ #calcLab .clTools{gap:9px}
+ #calcLab .clOutput{gap:17px}
+ #calcLab .clHeadline strong{font-size:2rem}
+ #calcLab .clFields{margin:19px 0}
+ #calcLab .clConversation{margin-top:25px}
+ #calcLab .clStats{gap:9px;padding:15px 0}
+ #calcLab .clStats dd{font-size:1.05rem}
+ #calcLab .clStats dt{font-size:.84rem}
+ #calcLab .clQuiz .clOutput{gap:14px}
+ #calcLab .clQuiz blockquote{font-size:1rem}
+ #calcLab .clFacts>div{padding:7px 0}
+ #calcLab .clRound{margin-bottom:15px}
+ #calcLab .questions{grid-template-columns:1fr}
+}
+@media(max-width:510px){
+ #calcLab .clPicker{width:100%;min-width:0}
+ #calcLab .clTools>.inline{font-size:.875rem}
+ #calcLab .clTools .segments button{padding:0 10px}
+ #calcLab .clMath summary{padding:16px}
+ #calcLab .clField>span:first-child{font-size:.88rem}
+ #calcLab .clFields{gap:14px}
+}
+@media(max-width:385px){
+ #calcLab{--clPad:15px}
+ #calcLab .segments button{padding:0 6px;gap:5px}
+ #calcLab .clTools .segments button{padding:0 7px}
+ #calcLab .clStats{gap:7px}
+ #calcLab .clStats dt{font-size:.81rem}
+ #calcLab .clInput span{font-size:.8rem}
+}
+#calcLab .clEvidence{padding:14px 19px;margin-bottom:16px;font-size:.93rem;line-height:1.5}
+#calcLab .clEvidence summary{cursor:pointer;font-weight:600}
+#calcLab .clEvidence summary svg{vertical-align:middle;margin:0 8px 0 6px}
+#calcLab .clEvidence p{margin:9px 0 2px}
+#calcLab .clEvidence p:last-child{color:var(--quiet);font-size:.875rem}
+#calcLab .clEvidence summary{display:flex;align-items:center;gap:7px;list-style:none}
+#calcLab .clEvidence summary::-webkit-details-marker{display:none}
+#calcLab .clEvidence summary:after{content:'+';margin-left:auto;font-size:1.2rem}
+#calcLab .clEvidence[open] summary:after{content:'−'}
+#calcLab .clEvidence summary svg{flex:none;display:inline-block;margin:0}
