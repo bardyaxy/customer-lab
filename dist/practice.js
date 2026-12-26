@@ -98,7 +98,7 @@ document.addEventListener('click',e=>{
  case 'mixups':show('Easy to mix up',`<div class="mxList">${(k?[k,...mixups.keys.filter(x=>x!==k)]:mixups.keys).map((x,i)=>'<details '+(i||!k?'':'open')+'><summary>'+mixups.title(x)+'?</summary>'+mixups.body(x)+'<p lang="fa" dir="rtl">'+mixups.all[x].fa+'</p></details>').join('')}</div>`,icon('book',22));break;
  case 'tour':companyLab.openTour(k);break;
  case 'learn':studyGuide.open(k,v);break;
- case 'voices':{const on=voicePlayer.flip();b.innerHTML=icon(on?'sound':'mute',19)+'Voices are '+(on?'on':'off');toast(on?'Voices are on':'Voices are off');break}
+ case 'voices':{const on=voicePlayer.flip();b.innerHTML=(b.querySelector('svg')?icon(on?'sound':'mute',19):'')+'Voices are '+(on?'on':'off');toast(on?'Voices are on':'Voices are off');break}
  case 'guide':guidedCourse.start(k);break;
  case 'nav':learningPath.go(k);break;
  case 'game':gameRoom.open(k);break;

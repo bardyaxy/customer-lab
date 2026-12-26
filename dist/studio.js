@@ -66,7 +66,7 @@ const accountStudio=(()=>{
     <aside class="fdPanel fdMind">${label('Coach · '+(beat+1)+' of '+keys.length)}
     <h2>${D.goals[k]}</h2>
     ${fade&&!unfold?`<p>What do you know now, and what are you guessing?</p>${bx('show','Compare your approach','outline')}`:
-     weak?tip('Why this stalls',D.repair(k,c))+tip('Repair it',m[2])+bx('weak','Hear the stronger version','dark'):
+     weak?tip('Why this stalls',D.repair(k,c))+tip('Repair it',m[2])+bx('weak','See the stronger version','dark'):
      `<p>${m[2]}</p>${unfold?tip('What I hear',D.rationale(c,k))+bx('weak','Compare a weaker question','inline'):tip('What I’m listening for',D.listen(c,k))}`}
     <div class="fdFoot">${financeLink(c)}${bx('script','Full conversation','inline')}</div>
     </aside>
@@ -288,7 +288,7 @@ const accountStudio=(()=>{
    if(e.target.id==='fdPlan')z.plan=e.target.value
  });
  document.addEventListener('submit',e=>{
-   if(e.target.id!=='fdAsk')return;e.preventDefault();send(currentRoom(),$('fdQuestion').value)
+   if(e.target.id!=='fdAsk')return;e.preventDefault();const box=$('fdQuestion');if(box.value.trim())send(currentRoom(),box.value);else box.focus()
  });
  document.addEventListener('keydown',e=>{
    if(e.target.id==='fdQuestion'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(currentRoom(),e.target.value)}

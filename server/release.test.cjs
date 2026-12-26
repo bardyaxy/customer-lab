@@ -29,7 +29,14 @@ assert(!files.some(f=>/\.md$/i.test(f)));
 for(const f of ['gameroom','gamestories','challenge','invoice','samewords','evidence','links','pairs','storykit','witness','asks','questions','nextlines','words','professor','pictures','productnotes','productroom'])assert(!/\w\s?—\s?\w/.test(read(f+'.js')),f+' has a long dash');
 load(()=>{for(const k of mixups.keys){assert(/[\u0600-\u06FF]/.test(mixups.all[k].fa),k);assert(mixups.body(k).includes(safe(mixups.all[k].ask)))}for(const c of cases)assert(mixups.all[mixups.fits[c.id]],c.id)});
 
-// 5. Wander through the lab for a long time, pressing whatever is on screen. Every press has to lead somewhere.
+// 5. Every button has something behind it. Three once stayed on the page after the thing they opened was taken out.
+const wired=(file,start)=>{const t=read(file),i=t.indexOf(start);assert(i>0,file+' has no '+start);return new Set([...t.slice(i).matchAll(/case '(\w+)'/g)].map(m=>m[1]))};
+const asked=load(()=>{const out={act:new Set(),sim:new Set()},note=t=>{for(const m of t.matchAll(/data-(act|sim)="(\w+)/g))out[m[1]].add(m[2])};
+ for(const r of ['home','lab','training','library','words','products','company','cases','levers','workplace','tours','org','questions','lines','samewords','investigate','sim','observe','calls','course','challenge','invoice','reviews','review','practice','explore','compare','variations','funnel','calc']){learningPath.go(r);note(html());note($('clResults')?.innerHTML||'')}return out},{saved:JSON.stringify({games:{skip:true,runs:{}}})});
+assert(asked.act.size>20&&asked.sim.size>5,'the pages came up empty');
+for(const [kind,cases] of [['act',wired('practice.js','switch(a)')],['sim',wired('simulation.js','doAction')]])for(const k of asked[kind])assert(cases.has(k),'a button asks for '+kind+' '+k+', and nothing answers');
+
+// 6. Wander through the lab for a long time, pressing whatever is on screen. Every press has to lead somewhere.
 const walk=()=>{
  const attrs='game|demo|inv|same|company|guide|fd|ask|word|product',visited=new Map();let steps=0;
  const controls=()=>[...html().matchAll(new RegExp('<button[^>]*?data-('+attrs+')="([^"]+)"[^>]*>','g'))].filter(m=>!/ disabled/.test(m[0])).map(m=>[m[1],m[2].replace(/&amp;/g,'&'),m[0]]);
