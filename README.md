@@ -2,7 +2,7 @@
 
 Run a made up tea company for three minutes. Something goes wrong with the money. Then switch sides, become the salesperson, and find out why by asking good questions.
 
-**[Play it here](https://customer-lab-challenge.focusedlodge8.chatgpt.site)**
+**[Play it here](https://bardyaxy.github.io/customer-lab/)**
 
 ![Three screens from the first game: the start, the Accounting Manager talking, and the VP answering a question](screens.png)
 
