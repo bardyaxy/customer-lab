@@ -1,0 +1,84 @@
+#fnLab{max-width:1170px;--fnGap:clamp(15px,1.5vw,22px);--fnPad:clamp(20px,2vw,30px);font-variant-numeric:tabular-nums}
+#fnLab [hidden]{display:none!important}
+#fnLab .fnControls,#fnLab .fnControls label,#fnLab .fnTop,#fnLab .fnEquation,#fnLab .fnAssume,#fnLab .fnSimulation,#fnLab .fnPair,#fnLab .fnProgress,#fnLab .fnInput,#fnLab .fnEvidence dl div{display:flex;align-items:center;gap:12px}
+#fnLab .fnControls{margin-bottom:22px;flex-wrap:wrap;gap:15px}
+#fnLab .fnControls .segments{margin-left:auto}
+#fnLab .fnControls label{position:relative;flex:0 1 276px}
+#fnLab .fnControls label svg{position:absolute;left:13px;pointer-events:none}
+#fnLab .fnControls label svg:last-child{left:auto;right:14px}
+#fnLab select{appearance:none;background:white;color:var(--ink);font:inherit;font-weight:550;border-radius:11px;border:1px solid #dae0d6;padding:12px 35px 12px 42px;width:100%;text-overflow:ellipsis}
+#fnLab select:focus-visible,#fnLab .fnInput:focus-within{outline:3px solid #bcd79f80;border-color:#719862}
+#fnLab .fnGrid,#fnLab .fnWorked{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--fnGap);align-items:stretch}
+#fnLab .fnIntro{align-items:center;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+#fnLab .fnEvidence,#fnLab .fnTask,#fnLab .fnWorked article,#fnLab .fnImplications>section{padding:var(--fnPad);border-radius:18px}
+#fnLab .fnEvidence{background:#22271f;color:#fff}
+#fnLab .fnEvidence .row p{font-size:.89rem;color:#d9e5d5;margin-top:4px}
+#fnLab blockquote{font-size:1.13rem;line-height:1.45;letter-spacing:-.015em;margin-top:15px}
+#fnLab .fnMeaning{padding:8px 0 8px 10px}
+#fnLab .fnMeaning h2{font-size:clamp(1.32rem,1.95vw,1.68rem);line-height:1.22;letter-spacing:-.04em}
+#fnLab h2+p,#fnLab .fnMeaning p,#fnLab .fnDecision p,#fnLab .fnResult p,#fnLab #fnScenario p{margin-top:10px}
+#fnLab .fnHeading{margin:29px 0 15px}
+#fnLab .fnWorked article{display:flex;flex-direction:column;gap:15px}
+#fnLab .fnWorked h3{font-size:1.04rem;line-height:1.4}
+#fnLab .fnEquation{padding:14px 16px;border-radius:12px;justify-content:space-between;background:#eef6e5;color:#33442b;flex-wrap:wrap;font-weight:550;gap:8px}
+#fnLab .fnEquation strong{font-size:1.12rem;letter-spacing:-.025em;color:#203614}
+#fnLab .fnImplications{margin-top:var(--fnGap)}
+#fnLab .fnMini{display:grid;place-items:center;width:37px;height:37px;flex-shrink:0;border-radius:11px;background:var(--lime)}
+#fnLab .fnAssume{justify-content:space-between;margin-top:19px;font-size:.945rem;font-weight:600}
+#fnLab .fnAssume output{padding:5px 10px;border-radius:8px;background:#e6f7cd}
+#fnLab #fnRange{accent-color:#466731;width:100%;cursor:pointer;height:30px;margin:4px 0 12px}
+#fnLab .fnSimulation{justify-content:space-between;font-size:.9rem;color:#495343}
+#fnLab .fnSimulation div:last-child{text-align:right}
+#fnLab .fnSimulation b{display:block;margin-top:4px;font-size:1.28rem;color:var(--ink);letter-spacing:-.025em}
+#fnLab .fnMeter{height:14px;overflow:hidden;border-radius:8px;background:repeating-linear-gradient(135deg,#ccd1cc,#ccd1cc 2px,#dfe5dc 2px,#dfe5dc 6px);margin:12px 0}
+#fnLab .fnMeter i{display:block;background:#689641;height:100%}
+#fnLab .fnEq{font-weight:550;line-height:1.42;margin:12px 0}
+#fnLab .fnPair{gap:7px;margin-top:12px;flex-wrap:wrap}
+#fnLab .fnPair button{border:1px solid var(--line);padding:9px 13px;border-radius:9px;font-size:.92rem}
+#fnLab .fnPair button.fnPick{font-weight:600;background:#e2f6c5;border-color:#bddc9c}
+#fnLab .fnTrap{background:#f7f4fd;border-radius:13px;padding:18px;margin:21px 0}
+#fnLab .fnTrap h3{display:flex;gap:8px;align-items:center}
+#fnLab .fnDecision .fnAsk{color:var(--ink);font-size:1.07rem}
+#fnLab .fnEvidence dl{margin:21px 0 0}
+#fnLab .fnEvidence dl div{border-top:1px solid #4b5247;padding:14px 0;justify-content:space-between;color:#d8e0d5}
+#fnLab .fnEvidence dd{font-weight:600;margin:0;color:var(--lime);text-align:right}
+#fnLab .fnTop{justify-content:space-between;font-weight:550;color:#5c6b53;font-size:.95rem}
+#fnLab .fnProgress{gap:5px;margin:10px 0 22px}
+#fnLab .fnProgress i{height:5px;background:#e9ede6;flex:1;border-radius:5px}
+#fnLab .fnProgress .on{background:#a2d967}
+#fnLab .fnInput{margin:18px 0 0;padding:0 12px;border:1px solid #d5dcd2;border-radius:11px;background:#fafbf8}
+#fnLab .fnInput input{padding:13px 0;outline:none;border:none;width:100%;min-width:0;background:none;font-size:1.09rem}
+#fnLab .fnInput b{font-size:.91rem}
+#fnLab .fnHint,#fnLab .fnNote{font-size:.94rem;margin-top:14px}
+#fnLab .fnList{display:grid;gap:11px;margin-top:20px}
+#fnLab .fnOption{border-radius:12px;border:1px solid var(--line);padding:17px;text-align:left;line-height:1.45}
+#fnLab .fnOption:not(:disabled):hover,#fnLab .fnOption.fnGood{background:#eff9e5;border-color:#acc890}
+#fnLab .fnOption.fnWrong{background:#fff1ea;border-color:#e2ae91}
+#fnLab #fnFeedback:not(:empty){margin-top:18px;padding:16px;border-radius:13px;background:#eef6e8}
+#fnLab #fnFeedback p{margin:7px 0}
+#fnLab #fnFeedback button{margin-top:9px}
+#fnLab .fnResult h3,#fnLab .fnResult>div{margin-top:19px}
+@media(max-width:780px){
+ #fnLab{max-width:640px}
+ #fnLab .fnGrid,#fnLab .fnWorked{grid-template-columns:1fr}
+ #fnLab .fnMeaning{padding:0}
+ #fnLab .fnControls .segments{margin-left:0;width:100%}
+ #fnLab .fnControls{gap:12px;justify-content:space-between}
+ #fnLab .fnControls label{flex:auto}
+ #fnLab .pagetop .outline{margin-top:13px}
+ #fnLab .fnEvidence{padding:17px 19px}
+ #fnLab .fnEvidence blockquote{font-size:1.035rem}
+ #fnLab .fnEvidence dl{margin-top:13px}
+ #fnLab .fnEvidence dl div{padding:7px 0;font-size:.89rem}
+ #fnLab .fnHeading{margin-top:23px}
+ #fnLab .fnWorked article{gap:11px}
+}
+@media(max-width:415px){
+ #fnLab{--fnPad:16px}
+ #fnLab .fnControls label{flex:1;min-width:0}
+ #fnLab .fnControls select{padding:11px 30px 11px 11px}
+ #fnLab .fnControls label svg:first-child{display:none}
+ #fnLab .segments button{padding:0 7px}
+ #fnLab .fnPair button{padding:10px 8px;font-size:.88rem}
+ #fnLab .fnEquation{padding:12px;gap:5px}
+}

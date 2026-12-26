@@ -1,0 +1,302 @@
+/* Customer Lab navigation and case workspace */
+:root{--hdr:76px;--rail:0px;--foot:0px;--pine:#113d31;--cl-bg:#f6f8f5;--ink:#172921;--cl-slate:#51665e;--lime:#c6f680;--cl-border:#dce6df}
+body #header{padding:0 clamp(20px,4.2vw,90px);grid-template-columns:1fr auto 1fr;grid-template-rows:1fr;gap:15px;z-index:6;border-bottom-color:var(--cl-border)}
+#header .brand{color:#123c30;font-weight:730;font-size:1.34rem;gap:10px}
+#header .brand span{font-size:inherit}
+#header nav{gap:28px}
+#header nav button{font-size:1rem;gap:9px;letter-spacing:-.02em;padding:0 5px;font-weight:550;color:var(--cl-slate)}
+#header nav button.active{color:var(--pine);font-weight:650}
+#header nav button.active:after{background:var(--pine)}
+#header .topright{gap:10px}
+.clMapBtn,.clToolBtn{border:1px solid var(--cl-border);min-height:40px;font-size:.935rem;font-weight:600;color:var(--pine);border-radius:12px;padding:0 14px;gap:8px;white-space:nowrap}
+.clMapBtn{background:#e9f4e6;border-color:transparent}
+.clMapBtn:hover,.clToolBtn:hover{background:#d7efcf}
+#layout{height:calc(100dvh - var(--hdr) - var(--foot))}
+main{scrollbar-gutter:auto}
+body:is([data-view=home],[data-view=course],[data-view=training],[data-view=library]) main{background:var(--cl-bg);color:var(--ink)}
+.clWrap,.clCourse,.clNarrow{margin:0 auto;width:calc(100% - 88px);max-width:1112px;padding:clamp(25px,4.2vh,48px) 0 35px}
+.clHeading,.clHeroAct,.clSmall,.clFoot,.clReceipt,.clAmount,.clKitTop,.clSwitch,.clKicker,.clExtra,.clSteps,.clStep,.clKitTabs,.clFaces,.clKitTabs button{display:flex;align-items:center}
+.clHeading,.clFoot,.clReceipt,.clAmount,.clKitTop{justify-content:space-between;gap:12px}
+.clHeading{margin-bottom:16px}
+.clHeading h2,.clNarrow h2,.clPlan h2,.clKitTop h2{font-size:1.4rem;letter-spacing:-.04em;line-height:1.27;font-weight:650}
+.clHeading>span{color:var(--cl-slate);font-size:.9375rem}
+.clLink{color:#235a47;font-weight:600;gap:8px;line-height:1.4;padding:4px 0;letter-spacing:-.01em;font-size:.95rem}
+.clLink:hover{text-decoration:underline;text-underline-offset:4px}
+.clHero,.clBanner{border-radius:27px;background:#103f32;color:white;overflow:hidden;isolation:isolate;position:relative}
+.clHero{display:grid;grid-template-columns:54fr 46fr;align-items:center;min-height:355px}
+.clPitch{padding:clamp(36px,4vw,55px) 0 clamp(37px,4vw,55px) clamp(34px,4.2vw,61px)}
+.clPhoto{position:relative;align-self:stretch;display:grid;place-items:center;min-width:0;padding-right:14px}
+.clPhoto:before,.clPhoto:after{content:"";position:absolute;z-index:-1;width:120%;aspect-ratio:1;border-radius:50%;border:1px solid #d9fcba22;transform:translate(4%,-1%);background:#95eda108}
+.clPhoto:after{width:93%;transform:translate(5%,0%);background:#95eda10d}
+.clPhoto .grove-art{width:109%;height:auto;max-height:359px;transform:translateX(-3%);filter:drop-shadow(0 14px 10px #0e201b30)}
+.clKicker,.clEyebrow{font-size:.83rem;line-height:1.4;font-weight:650;letter-spacing:.095em;color:#ccf5a4;text-transform:uppercase;gap:11px}
+.clKicker i{width:4px;height:4px;background:currentColor;border-radius:50%}
+.clHero h1{font-size:clamp(2.55rem,4.8vw,4.22rem);line-height:1.01;max-width:13.6ch;letter-spacing:-.057em;margin:18px 0;color:#fff;font-weight:650;text-wrap:balance}
+.clPitch>p,.clBanner p{font-size:clamp(1rem,1.37vw,1.17rem);line-height:1.5;color:#dcece4;max-width:46ch;letter-spacing:-.005em}
+.clAction{background:var(--pine);color:white;border-radius:12px;min-height:48px;padding:12px 24px;line-height:1.22;font-weight:650;letter-spacing:-.015em}
+.clAction:hover{background:#245e4d}
+.clAction.clLime{color:#103828;background:var(--lime);min-width:145px}
+.clAction.clLime:hover{background:#dbfcab}
+.clHeroAct,.clSmall{gap:25px;flex-wrap:wrap;margin-top:28px}
+.clHeroAct .clLink{color:white}
+.clPath{margin:32px 0 28px}
+.clSteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--cl-border);border-radius:19px;background:white;padding:15px 10px;position:relative}
+.clSteps button{padding:8px 12px;gap:12px;line-height:1.25;border-radius:12px;font-weight:570;color:#344e43;letter-spacing:-.015em}
+.clSteps button:hover,.clExtra:hover,.clMenu button:hover,.clEntry:hover,.clList button:hover,.clOptions button:hover{background:#edf5ec;color:var(--pine)}
+.clSteps:not(.vertical) button+button:before{content:"";height:31px;border-left:1px solid #e1e7e3;position:absolute;left:auto;transform:translateX(-13.4vw);display:none}
+.clSteps button span{width:38px;height:38px;flex:none;background:#edf2ee;display:grid;place-items:center;border-radius:50%;color:#346653}
+.clSteps button.here span{background:#d1f9a0;color:#133f30}
+.clSteps button.visited span{background:#286a50;color:white}
+.clSteps.vertical{display:flex;flex-direction:column;align-items:stretch;margin-bottom:12px;padding:0;border:0}
+.clSteps.vertical button{justify-content:start}
+.clExtras{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.clExtra{gap:20px;padding:19px 23px;border-radius:18px;border:1px solid var(--cl-border);background:white;text-align:left;justify-content:flex-start}
+.clExtra b,.clList b,.clEntry b{font-size:1.075rem;line-height:1.25;font-weight:650;letter-spacing:-.025em}
+.clExtra small,.clList small,.clEntry small{font-size:.9375rem;color:var(--cl-slate);display:block;line-height:1.45;letter-spacing:-.008em;margin-top:4px}
+.clArt{width:96px;flex:none;display:grid;place-items:center}
+.clArt svg{width:108%;height:auto}
+.clFaces{flex:none;padding-left:1px}
+.clFaces .avatar{outline:3px solid white}
+.clFaces .avatar+.avatar{margin-left:-15px}
+.clDisclaimer{text-align:center;font-size:.85rem;margin-top:26px;color:#65776c}
+.clNarrow,.clCourse{max-width:810px;padding-top:clamp(25px,5vh,56px);padding-bottom:68px}
+.clCourse{max-width:776px}
+.clNarrow h1,.clSheet h1{font-size:clamp(2rem,3.4vw,2.68rem);line-height:1.12;letter-spacing:-.05em;text-wrap:balance}
+.clIntro{font-size:1.11rem;line-height:1.55;color:#41564c;margin:13px 0 23px}
+.clProgress{display:flex;gap:6px;margin-bottom:19px}
+.clProgress span{background:#dce6dd;height:5px;border-radius:5px;flex:1}
+.clProgress .seen{background:#7ab684}.clProgress .active{background:#206648}
+.clSheet{border:1px solid var(--cl-border);background:white;border-radius:22px;padding:clamp(23px,3.2vw,44px);box-shadow:0 3px 6px #15342503}
+.clEyebrow{color:#346d54;margin-bottom:10px}
+.clSwitch{padding:5px;border-radius:13px;background:#edf2ef;gap:3px}
+.clSwitch button{padding:10px 5px;border-radius:10px;flex:1;font-weight:580;font-size:.96rem;color:#496256;min-height:42px;line-height:1.25}
+.clSwitch button.isOn{background:white;color:var(--pine);box-shadow:0 1px 4px #113d311c}
+.clRecord{border-radius:15px;overflow:hidden;border:1px solid var(--cl-border);margin:14px 0}
+.clReceipt{background:#134835;color:white;padding:18px 21px}
+.clReceipt b,.clReceipt strong{font-size:1.27rem;font-weight:600;display:block;letter-spacing:-.02em}
+.clReceipt small{display:block;margin-bottom:3px;color:#c7ecda;font-size:.875rem}
+.clAmount{padding:15px 21px;min-height:52px;font-variant-numeric:tabular-nums;color:#3e584b}
+.clAmount+.clAmount{border-top:1px solid #e9efe9}
+.clAmount strong{font-size:1.1rem;color:var(--pine);text-align:right}
+.clResult p,.clTip p,.clTerm p,.clTalk p,.clPlan p,.clChosen,.clLast p{line-height:1.53;font-size:1.065rem;color:#334d41}
+.clTerm{margin-top:16px}
+.clTerm summary,.clMore summary,.clGroups summary{font-weight:600;color:var(--pine);cursor:pointer;padding:6px 0;line-height:1.3}
+.clTerm summary{display:flex;align-items:center;gap:7px}
+.clTerm summary:after{content:"+";font-size:1.18rem;margin-left:auto}
+.clTerm[open] summary:after{content:"−"}
+.clTerm summary::-webkit-details-marker,.clGroups summary::-webkit-details-marker{display:none}
+.clTerm p{margin-top:8px}
+.clFoot{margin-top:25px;border-top:1px solid #e4ebe5;padding-top:21px}
+.clTalk{display:flex;gap:15px;align-items:flex-start;margin:21px 0}
+.clTalk b{color:#436757;font-size:.925rem;font-weight:630}
+.clTalk p{color:#172921;font-size:1.135rem;line-height:1.4;margin-top:4px}
+.clYou{display:grid;place-items:center;background:#e7f3e4;width:40px;height:40px;border-radius:50%;color:var(--pine);flex:none}
+.clTip,.clChosen,.clLast{padding:19px 22px;border-radius:15px;background:#eff7e7;color:#1e5740}
+.clTip b{font-size:1.05rem;line-height:1.4}
+.clTip p{margin-top:4px}.clChosen{background:#f1f5f3}
+.clOptions{display:grid;gap:10px}
+.clOptions button{background:#fff;border:1px solid #d0ded4;border-radius:14px;padding:15px 20px;text-align:left;justify-content:flex-start;line-height:1.43;font-size:1.05rem}
+.clOptions button:hover{border-color:#639375}
+.clSmall{margin-top:12px;gap:9px 22px}
+.clPlan,.clNLabel{display:block;margin:24px 0 10px}
+.clPlan p{margin-top:8px}
+.clNLabel{font-weight:620}
+#clNotes{display:block;width:100%;resize:vertical;font:inherit;line-height:1.48;border-radius:12px;padding:12px 14px;border:1px solid #ccd9ce;min-height:85px;color:inherit}
+.clSave{display:block;margin-top:7px;color:var(--cl-slate)}
+.clNarrow .searchbox{height:54px;max-width:none;margin:25px 0 20px;background:white;border-radius:14px;padding:0 18px}
+.clNarrow input{font-size:1rem}
+.clGroups{background:white;border:1px solid var(--cl-border);border-radius:18px;overflow:hidden}
+.clGroups details+details,.clEntry+.clEntry,.clList button+button{border-top:1px solid var(--cl-border)}
+.clGroups summary,.clMore summary{font-size:1.1rem;letter-spacing:-.02em}
+.clGroups summary{display:flex;align-items:center;gap:14px;padding:21px 23px}
+.clGroups summary .icon:last-child{margin-left:auto;transform:rotate(90deg)}
+.clGroups details[open] summary .icon:last-child{transform:rotate(-90deg)}
+.clGroups details[open] summary,.clGroups summary:hover{background:#eef5ea}
+.clEntry,.clList button{padding:16px 20px;text-align:left;width:100%;justify-content:space-between;gap:14px}
+.clGroups .clEntry{padding-left:58px}
+.clNone{padding:25px}.clNone p{margin-bottom:14px}.clTry{display:flex;flex-wrap:wrap;gap:8px}
+.clNear{margin:0 2px 12px;color:var(--cl-slate)}
+.clBanner{padding:32px 35px;display:flex;align-items:flex-start;gap:27px;margin-bottom:32px}
+.clBanner .clFaces{margin:0 0 0 2px;padding-top:6px}
+.clBanner .avatar{outline-color:#103f32}
+.clBanner h2{margin:8px 0;font-size:1.68rem}
+.clBanner p{font-size:1.04rem}
+.clBanner .clHeroAct{margin-top:18px}
+.clList{margin:14px 0 20px;border-radius:18px;overflow:hidden;background:white;border:1px solid var(--cl-border)}
+.dbody>.clList{margin:0}
+.clList button{text-align:left;justify-content:flex-start}
+.clList .isHere,.clFull{background:#eff7e7}
+.clList .clArt{width:71px}
+.clList .clSub{margin-left:auto;color:var(--cl-slate);font-size:.875rem;white-space:nowrap}
+.clSub:empty{display:none}
+.clMore{padding:13px 0;border-bottom:1px solid var(--cl-border)}
+.clMore .clEntry:first-of-type{margin-top:10px}
+.clLast,.clFull{margin-bottom:26px}
+.clFull{width:100%;padding:17px;border-radius:15px;color:var(--pine);font-weight:600}
+#kit{width:min(970px,calc(100vw - 44px));max-width:none;max-height:93dvh;overflow:hidden;border:0;border-radius:22px}
+#kit[data-kind=menu]{width:min(435px,calc(100vw - 32px))}
+#kit[data-kind=map]{width:min(1150px,calc(100vw - 44px))}
+.clKitTop{padding:18px 24px 10px;flex:none}
+.clKitTop>span{display:flex;align-items:center;gap:8px;flex:none}.clKitTop h2{min-width:0}
+.clKitTop .ib{background:#eff4ef;border-radius:50%;height:37px;width:37px}
+.clKitTop .clBack{white-space:nowrap;font-size:.94rem;font-weight:620;color:#145440;min-height:37px;padding:0 8px;border-radius:9px}
+.clKitTop .clBack:hover{text-decoration:underline;text-underline-offset:4px}
+.clKitTabs{padding:4px 20px 13px;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--cl-border)}
+.clKitTabs button,.clMenu button{padding:10px 14px;font-size:.94rem;border-radius:10px;gap:8px;color:var(--cl-slate);font-weight:550}
+.clKitTabs button:hover,.clKitTabs .clActiveKit{background:#e6f2e2;color:var(--pine)}
+.clKitTabs .clActiveKit{font-weight:650}
+.clKitBody{padding:20px 25px 24px;overflow-y:auto;overscroll-behavior:contain}
+.clMenu{display:grid;gap:3px}
+.clMenu button{color:var(--ink);font-size:1rem;min-height:46px;padding:12px 10px;justify-content:flex-start}
+.clMenu button:nth-child(5){margin-top:12px}
+.clContext{display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:#305941;font-weight:600;margin-bottom:16px}
+#clExample{border:1px solid #ccd8cd;background:white;border-radius:9px;font:inherit;color:var(--ink);padding:8px;max-width:100%}
+#ctRoot .ctBody,#ctRoot .ctBody p{font-size:1rem}
+#ctRoot .ctTag{font-size:.78rem}
+#toast{z-index:15;bottom:calc(20px + var(--foot))}
+@media(max-width:1000px){
+ body #header{padding:0 22px;grid-template-columns:auto 1fr auto;gap:16px}
+ #header nav{gap:13px;justify-content:center}
+ #header nav button{font-size:.955rem}
+ #header .clToolBtn span{display:none}
+ #header .clToolBtn{padding:0;width:40px}
+ .clWrap,.clCourse,.clNarrow{width:calc(100% - 52px)}
+ .clSteps button{font-size:.96rem;gap:8px;padding:7px 5px}
+ .clExtra{padding:15px;gap:14px}.clKicker{font-size:.763rem;gap:8px}.clExtra .clFaces .avatar{width:35px;height:35px}.clExtra .clArt{width:76px}
+ .clPhoto .grove-art{width:118%;transform:translateX(-8%)}
+ .clHeroAct{gap:18px}
+}
+@media(max-width:850px) and (min-width:731px){
+ #header .brand{font-size:1.15rem}
+ #header nav button .icon{display:none}
+ .clHeroAct .clAction{padding:10px 15px;min-width:125px}
+ .clKicker{letter-spacing:.05em}
+ .clKitTabs button{font-size:.875rem;padding:9px}
+ .clSteps{grid-template-columns:1fr 1fr;padding:10px 24px;gap:4px 24px}
+ .clSteps button{justify-content:flex-start}
+}
+@media(max-width:730px){
+ :root{--hdr:63px;--foot:calc(62px + env(safe-area-inset-bottom));--rail:0px}
+ body #header{display:flex;justify-content:space-between;padding:0 16px;gap:8px}
+ /* Capped by the screen so very large text never pushes the header off a phone. */
+ #header .brand{font-size:min(1.12rem,calc(3vw + 8px));gap:7px}
+ #header .brand svg{width:31px;height:31px}
+ #header .topright{gap:7px}
+ #header .clMapBtn,#header .clToolBtn{min-height:37px;border-radius:11px;font-size:min(.88rem,calc(2vw + 8px));gap:6px;padding:0 10px}
+ #header .clToolBtn{width:37px;padding:0}
+ #header nav{position:fixed;bottom:0;left:0;right:0;margin:0;background:white;border-top:1px solid var(--cl-border);height:var(--foot);padding-bottom:env(safe-area-inset-bottom);z-index:7;gap:0;justify-content:space-evenly}
+ #header nav button{flex:1;font-size:min(.875rem,calc(3vw + 5px));font-weight:530;flex-direction:column;gap:4px;border-radius:0;min-width:0}
+ #header nav button svg.icon{display:block;width:20px;height:20px}
+ #header nav button.active:after{height:3px;left:25%;right:25%;top:0}
+ .clWrap,.clNarrow,.clCourse{width:calc(100% - 32px);padding-top:19px;padding-bottom:27px}
+ .clHeading{margin:0 1px 12px;gap:6px}
+ .clHeading h2,.clNarrow h2,.clKitTop h2,.clPlan h2{font-size:1.15rem}
+ .clLink{font-size:.9rem;gap:6px;min-height:34px}
+ .clHero{display:flex;flex-direction:column;align-items:stretch;border-radius:21px}
+ .clPitch{padding:24px 23px 0}
+ .clKicker{font-size:.72rem;letter-spacing:.074em;gap:9px;flex-wrap:wrap}
+ .clHero h1{font-size:clamp(2.15rem,9vw,2.9rem);max-width:17ch;margin:13px 0 12px;line-height:1.04}
+ .clPitch>p,.clBanner p{font-size:1rem;max-width:42ch}
+ .clPhoto{height:clamp(161px,48vw,209px);margin-top:14px;padding:0;display:flex;justify-content:center}
+ .clPhoto:before,.clPhoto:after{width:115%;transform:translate(0,28%)}
+ .clPhoto:after{width:89%}
+ .clPhoto .grove-art{width:auto;height:104%;transform:none}
+ .clHeroAct{gap:14px;margin-top:18px}
+ .clHeroAct .clAction{min-width:0;padding:11px 18px;min-height:44px}
+ .clHeroAct .clLink{font-size:.9rem}
+ .clPath{margin:19px 0}
+ .clSteps{grid-template-columns:1fr 1fr;gap:8px 3px;padding:11px}
+ .clSteps button{justify-content:flex-start;padding:4px 2px;gap:8px;font-size:.91rem}
+ .clSteps button span{width:31px;height:31px}
+ .clSteps button .icon{width:17px;height:17px}
+ .clSteps button{text-align:left}
+ .clExtras{grid-template-columns:1fr;gap:12px}
+ .clExtra .clArt{width:75px}
+ .clExtra{gap:16px;padding:16px}
+ .clExtra small,.clEntry small,.clList small{font-size:.91rem}
+ .clDisclaimer{font-size:.8rem;margin-top:16px}
+ .clProgress{margin-bottom:13px}
+ .clSheet{padding:21px 17px;border-radius:18px}
+ .clNarrow h1,.clSheet h1{font-size:1.82rem}
+ .clIntro,.clResult p,.clTerm p,.clPlan p,.clTalk p,.clTip p,.clChosen,.clLast p{font-size:1rem}
+ .clIntro{margin:11px 0 17px}
+ .clReceipt,.clAmount{padding:12px 14px}
+ .clReceipt b,.clReceipt strong{font-size:1.1rem}
+ .clAmount{font-size:.94rem}.clAmount strong{font-size:1rem}
+ .clSwitch button{font-size:.9rem;padding:6px}
+ .clFoot{gap:7px;padding-top:16px;margin-top:17px}
+ .clFoot .clAction{padding:9px 15px;font-size:.945rem;min-height:44px}
+ .clFoot .clLink{font-size:.9rem}
+ .clTip,.clChosen,.clLast{padding:14px 15px}
+ .clOptions button{padding:13px;font-size:1rem}
+ .clTalk{gap:10px;margin:16px 0}
+ .clTalk .avatar,.clYou{width:33px;height:33px}
+ .clEyebrow{font-size:.765rem}
+ .clBanner{padding:20px;gap:12px;border-radius:18px;display:block}
+ .clBanner .clFaces{display:none}
+ .clBanner h2{font-size:1.4rem}
+ .clBanner .clHeroAct{margin-top:12px}
+ .clBanner .clLink{font-size:.885rem}
+ .clNarrow .searchbox{margin:14px 0}
+ .clGroups summary{padding:17px 14px;gap:10px;font-size:1rem}
+ .clGroups .clEntry,.clEntry,.clList button{padding:13px;gap:12px}
+ .clList .clArt{width:54px}
+ .clList b,.clEntry b,.clExtra b{font-size:1rem}
+ .clList .clSub{white-space:normal;font-size:.81rem}
+ .clList button:has(.clSub:not(:empty)) .clArt{display:none}
+ #kit,#kit[data-kind=map]{max-height:96dvh;width:calc(100vw - 16px);border-radius:18px}
+ .clKitTop{padding:13px 15px 6px;gap:8px}
+ .clKitTop>span{gap:4px}.clKitTop .clBack{font-size:.88rem;padding:0 6px}
+ .clKitTabs{display:grid;grid-template-columns:auto auto;padding:3px 10px 10px;gap:3px}
+ .clKitTabs button{justify-content:flex-start;gap:6px;line-height:1.3;font-size:.88rem;padding:8px 6px;text-align:left}
+ .clKitTabs button svg{width:16px}
+ .clKitBody{padding:14px 13px 17px}
+ .clMenu button{padding:10px}
+}
+@media(max-width:385px){
+ #header .brand{font-size:min(1.025rem,calc(3vw + 8px))}
+ body #header{padding:0 11px}
+ .clHeroAct .clAction{padding:10px 14px}
+ .clPitch{padding:21px 17px 0}
+ .clHeroAct{gap:12px}
+ .clHeroAct .clLink{font-size:.875rem}
+ .clHeading h2{font-size:1.075rem}
+ .clMapBtn svg{display:none}
+ .clSteps button{font-size:.88rem}
+ .clKitTabs button .icon{display:none}
+ .clKicker{letter-spacing:.033em}
+}
+@media(max-height:560px){
+ #kit{max-height:97dvh}.clKitTop{padding:6px 15px}
+ .clKitTabs{padding:4px 8px;display:flex;flex-wrap:nowrap;overflow:auto;flex:none}
+ .clKitTabs button{flex:none;font-size:.875rem;padding:7px}
+}
+@media(min-width:731px){
+ .clPitch{padding-right:25px}
+ .clPitch>p{max-width:41ch}
+ .clPhoto .grove-art{width:101%;transform:none}
+ .clSteps:not(.vertical) button+button{border-left:1px solid #e5ebe6;border-radius:0}
+ .clSteps:not(.vertical) button:hover{border-radius:11px}
+}
+@media(min-width:731px) and (max-width:900px){
+ .clSteps:not(.vertical) button+button{border:0}
+ .clHero h1{font-size:2.36rem}
+ .clHeroAct .clAction{padding:12px 15px}
+ .clPitch{padding-right:14px}
+ .clHeroAct{gap:10px}
+}
+.clGroups summary .icon:last-child{transform:none}
+.clGroups details[open] summary .icon:last-child{transform:rotate(180deg)}
+.clReturn{font-size:.93rem;color:#1f6344;font-weight:600;margin-bottom:15px;gap:7px}
+.clReturn:hover{text-decoration:underline;text-underline-offset:4px}
+#clCustom{width:100%;font:inherit;line-height:1.5;border:1px solid #ccd9ce;border-radius:12px;resize:vertical;padding:13px 15px}
+.clCheckRow{display:flex;align-items:baseline;justify-content:space-between;gap:3px 14px;flex-wrap:wrap;margin:10px 0}
+.clScope{font-size:.94rem;color:#275438;font-weight:600;margin-bottom:12px}
+@container ct (max-width:500px){
+ #ctRoot .ctSw:has(button:nth-child(4)){display:grid;grid-template-columns:1fr 1fr}
+}
+.clTwo{width:100%;margin-bottom:26px}
+.mxList details{border-bottom:1px solid var(--cl-border,#dae5df);padding:13px 0}
+.mxList details:last-child{border:0}
+.mxList summary{cursor:pointer;font-weight:620;color:#145440;font-size:1.06rem}
+.mxList p[lang=fa]{line-height:1.95;margin-top:10px}

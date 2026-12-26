@@ -1,0 +1,357 @@
+/* Every game and the front door. No tabs, no menus, one thing to do. */
+body:is(.fgOn,.fgFirst){--foot:0px}
+body:is(.fgOn,.fgFirst) #header>:is(nav,.topright){display:none}
+body[data-view=game] main{background:#f4f7f2;color:var(--ink);scrollbar-gutter:auto}
+.fgWrap{width:min(100% - 32px,600px);min-height:100%;margin:0 auto;display:flex;flex-direction:column}
+.fgTop{position:sticky;top:0;z-index:3;background:#f4f7f2;padding:4px 0 8px;margin:0 -6px;padding-inline:6px}
+.fgBar{display:grid;grid-template-columns:44px minmax(0,1fr) 40px 44px;align-items:center;gap:4px;min-height:58px}
+.fgIcon{width:44px;height:44px;border-radius:13px;color:#2c5747}
+.fgBar>.fgIcon:first-child{margin-left:-8px}.fgBar>.fgIcon:last-child{margin-right:-8px;justify-self:end}
+.fgParts>span{display:block;text-align:center;font-size:.95rem;line-height:1.3;color:#40594d;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fgParts b i{font-style:normal}
+.fgParts b{font-weight:660;color:#143c2f;margin-right:5px}
+.fgParts>div{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.fgParts>div>i{height:6px;border-radius:6px;background:#d6e1d8;overflow:hidden}
+.fgParts>div>i>i{display:block;height:100%;border-radius:6px;background:#3d8f63}
+
+/* Who you are, on every screen. Blue is the VP, yellow is the salesperson. */
+.fgRole{display:flex;flex-wrap:wrap;align-items:center;gap:11px;background:#dfeefb;border-radius:18px;padding:8px 13px 8px 10px}
+.fgRole.isSeller{background:#ffedbd}
+.fgRole .avatar{flex:none}
+.fgRole p{flex:1 1 8.4rem;min-width:0;color:#2f4854;font-size:.95rem;line-height:1.34}
+.fgRole.isSeller p{color:#57461a}
+.fgRole b{display:block;color:#142f3f;font-size:1.06rem;font-weight:660;letter-spacing:-.015em}
+.fgRole.isSeller b{color:#3d2f08}
+.fgPips{display:flex;gap:5px;flex:none}
+.fgPips i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px dashed #b89a49;color:#fff}
+.fgPips i.isOn{border:0;background:#2e7d4f}
+/* Three circles are a little smaller, so “You’re the salesperson” stays on one line. */
+.fgPips i:first-child:nth-last-child(3),.fgPips i:first-child:nth-last-child(3)~i{width:22px;height:22px}.fgPips i:first-child:nth-last-child(3)~i .icon,.fgPips i:first-child:nth-last-child(3) .icon{width:13px;height:13px}
+
+.fgStage{padding:12px 0 18px}
+.fgStage:focus,.fgTurn:focus{outline:none}
+.fgStage h1:not(.skSr){font-size:clamp(1.95rem,8.2vw,2.7rem);line-height:1.07;letter-spacing:-.052em;margin:14px 0 14px;color:#12382f;text-wrap:balance}
+.fgStage>p{font-size:1.12rem;line-height:1.48;color:#3a5347;text-wrap:pretty}
+.fgHero{background:#103f32;border-radius:24px;overflow:hidden;color:#fff;display:flex;flex-wrap:wrap;align-items:center;isolation:isolate}
+.fgHero>:is(h1,p){flex:1.1 1 min(100%,10.6rem);min-width:0}.fgHero>.fgArt{flex:.9 1 7.6rem;min-width:0}
+.fgHero h1:not(.skSr){color:#fff;font-size:clamp(1.62rem,6.7vw,2.35rem);margin:0;padding:22px 0 22px 22px}
+.fgArt{position:relative}
+.fgArt .grove-art{display:block;width:100%;height:auto}
+.fgHero .fgArt .grove-art{width:106%;margin:6px 0 4px -3%}
+
+.fgReport{background:#fff;border:1px solid #d5e1d7;border-radius:20px;padding:15px 18px 7px;margin-top:12px}
+.fgReport h2{display:flex;align-items:center;gap:9px;font-size:1.02rem;letter-spacing:-.015em;color:#2b5745;margin:0 0 6px}
+.fgReport dl,.fgMoney dl{margin:0}
+.fgReport dl>div,.fgMoney dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px;padding:9px 0;border-top:1px solid #e3ebe4;font-size:1.05rem}
+.fgReport dt,.fgMoney dt{color:#415b4f}
+.fgReport dd,.fgMoney dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums;color:#172921;margin-left:auto;text-align:right}
+.fgReport .isLeft dt{color:#143c2f;font-weight:650}
+.fgReport .isLeft dd{font-size:1.5rem;letter-spacing:-.035em}
+.fgReport s{color:#a3512b;font-weight:520;text-decoration-thickness:2px;margin-right:14px;font-size:.92em}
+.fgReport s+b{color:#17653f;background:#e2f6c6;border-radius:4px;box-shadow:0 0 0 5px #e2f6c6}
+
+/* A face with a small speaker on it talks. Tap it to hear the line again. */
+.fgFace{position:relative;flex:none;display:block;width:auto;height:auto;min-height:0;padding:0 6px 5px 0;margin:0 -6px -5px 0;border:0;background:none;border-radius:24px;line-height:0;cursor:pointer}
+.fgFace .icon{position:absolute;right:0;bottom:0;width:21px;height:21px;padding:3.5px;border-radius:50%;background:#fff;color:#2c5747;border:1px solid #c9d8cd;stroke-width:2.2}
+[data-hear] p{cursor:pointer}
+.speaking .fgFace .icon{background:#103f32;border-color:#103f32;color:#c6f680}
+.speaking .fgFace .avatar{box-shadow:0 0 0 3px #3d8f63;border-radius:50%}
+.fgBar>.fgIcon[data-game=sound]{width:40px}.fgIcon[aria-pressed=false]{color:#7b8d83}
+.fgPitch>.fgLoud{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.98rem;line-height:1.35;color:#cfe3d8}
+.fgLoud .icon{flex:none;color:#c6f680}
+.fgPerson{display:flex;gap:13px;align-items:flex-start;margin-top:4px}
+.fgPerson .avatar{flex:none}
+.fgPerson b{font-size:.96rem;color:#365747;font-weight:630}
+.fgPerson p{font-size:1.12rem;line-height:1.45;color:#1a3027;margin-top:2px;font-weight:500}
+.fgStage>.fgSo{font-weight:640;color:#143c2f;margin-top:16px}
+
+.fgMoney{background:#fff;border:1px solid #d5e1d7;border-radius:20px;padding:18px 18px 7px;margin-top:20px}
+.fgTrack{position:relative;height:44px;display:flex;border-radius:11px;background:#e6eee7}
+.fgTrack.hasLimit{margin-top:30px}
+.fgTrack>i{display:block;height:100%}
+.fgTrack>i:first-child{border-radius:11px 0 0 11px}.fgTrack:not(.hasLimit)>i:last-of-type,.fgTrack .isOver{border-radius:0 11px 11px 0}
+.fgGone{background:repeating-linear-gradient(135deg,#f6d9bd 0 6px,#fbeedd 6px 12px);box-shadow:inset 0 0 0 2px #d98a4c}
+.fgAds{background:#2f7a58}.fgShoot{background:#ee8a3a}.fgShoot.isOver{background:repeating-linear-gradient(135deg,#d9541e 0 7px,#c4430f 7px 14px)}
+.fgTrack>b{position:absolute;top:-9px;bottom:-7px;width:3px;margin-left:-1.5px;border-radius:3px;background:#12382f}
+.fgTrack>b span{position:absolute;right:-1px;bottom:calc(100% + 1px);white-space:nowrap;font-size:.95rem;font-weight:650;color:#12382f;line-height:1.3}
+.fgMoney .fgPast{text-align:right;font-weight:680;font-size:1rem;color:#b23c0c;margin:9px 0 0;line-height:1.2}
+.fgMoney dl{margin-top:4px}
+.fgMoney dl>div:first-child{border-top:0}
+.fgMoney dt{flex:1 1 0;min-width:min(100%,8rem)}
+.fgMoney dt i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:9px;vertical-align:-1px}
+.fgMoney .isTotal dt,.fgMoney .isTotal dd{font-weight:680;color:#143c2f}
+
+.fgDock{position:sticky;bottom:0;z-index:2;margin-top:auto;padding:14px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(#f4f7f200,#f4f7f2 14px)}
+.fgPrompt{font-size:1.14rem;letter-spacing:-.025em;color:#143c2f;margin:0 0 10px}
+.fgGo{width:100%;min-height:56px;padding:12px 22px;border-radius:16px;background:#103f32;color:#fff;font-size:1.12rem;font-weight:650;letter-spacing:-.015em;line-height:1.25}
+.fgGo.fgLime{background:#c6f680;color:#103828}.fgGo.fgLime:hover{background:#d9fba6}
+.fgPick,.fgAsk{width:100%;justify-content:space-between;text-align:left;gap:12px;background:#fff;border:2px solid #a9c6b4;border-radius:17px;color:#103f32}
+.fgPick{padding:11px 14px 12px 18px;min-height:66px}
+.fgPick+.fgPick,.fgAsk+.fgAsk{margin-top:9px}
+.fgPick b{display:block;font-size:1.13rem;font-weight:660;letter-spacing:-.02em;line-height:1.28}
+.fgPick small{display:block;font-size:.97rem;color:#4b6158;line-height:1.35;margin-top:1px}
+.fgPick>.icon,.fgAsk>.icon{transform:rotate(-90deg);color:#4f8066}
+
+@media(hover:hover){
+ .fgIcon:hover{background:#e2ece2}
+ .fgGo:hover{background:#215c47}
+ .fgPick:hover,.fgAsk:hover{background:#ecf7e4;border-color:#5f9c78}
+}
+
+/* Switching sides. */
+.fgSwap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px;background:#fff4d3;border-radius:24px;padding:24px 12px 20px}
+.fgSwap>div{display:grid;justify-items:center;gap:10px;flex:0 1 8rem;min-width:min-content;text-align:center}
+.fgSwap span{font-size:1.02rem;line-height:1.3;color:#6a5c37;font-weight:560}
+.fgSwap .isNow span{color:#3d2f08;font-weight:680}
+.fgSwap>div:first-child .avatar{opacity:.62}
+.fgSwap .isNow .avatar{box-shadow:0 0 0 5px #fff,0 0 0 9px #f0c654}
+.fgSwap>svg{color:#a98a35;margin-bottom:26px}
+.fgStage .fgSwap+h1{margin-top:22px}
+.fgGoal{display:flex;align-items:center;gap:16px;background:#fff;border:2px solid #f0c654;border-radius:20px;padding:15px 18px;margin-top:18px}
+.fgGoal>div{flex:1;min-width:0}.fgGoal b{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;font-size:1.02rem;color:#6d5312}
+.fgGoal p{font-size:1.12rem;line-height:1.42;color:#1a3027;font-weight:570;margin-top:1px}
+
+/* The talk looks like messages on a phone, because everyone knows how those work. */
+.fgChat{display:grid;gap:12px;padding-top:2px}
+.fgTurn{display:grid;gap:12px;scroll-margin-top:140px}
+.fgSay{display:flex;align-items:flex-end;gap:9px;max-width:90%}
+.fgSay .avatar{flex:none}
+.fgSay>div{position:relative;min-width:0}
+.fgSay p{background:#fff;border:1px solid #d5e1d7;border-radius:20px 20px 20px 6px;padding:12px 16px;font-size:1.1rem;line-height:1.42;color:#172921;overflow-wrap:break-word}
+.fgSay.isYou{margin-left:auto}
+.fgSay.isYou p{background:#103f32;border-color:#103f32;color:#fff;border-radius:20px 20px 6px 20px}
+.fgClue{display:flex;align-items:center;gap:13px;background:#d8f3a9;border-radius:18px;padding:13px 17px;color:#17402c}
+.fgClue>.icon{width:34px;height:34px;padding:7px;border-radius:50%;background:#2e7d4f;color:#fff}
+.fgClue p{color:#17402c;font-size:1.08rem;line-height:1.38;font-weight:560}
+.fgClue b{display:block;font-size:.95rem;font-weight:660;color:#2a6a3f}
+.fgTip{background:#fdebd0;border-radius:18px;padding:13px 17px}
+.fgTip p{font-size:1.06rem;line-height:1.42;color:#5f3d0c}
+.fgTip b{color:#4a2d04}
+.fgAsks{margin-top:22px}
+.fgAsk{min-height:56px;padding:12px 13px 12px 17px;font-size:1.07rem;font-weight:570;line-height:1.35}
+.fgDots{display:none}
+
+/* More people, more clues. */
+.fgCount{flex:none;display:grid;justify-items:center;background:#fff8e0;border:2px solid #e3bd52;border-radius:13px;padding:3px 10px 4px;color:#5c4915;font-size:.8rem;line-height:1.2;font-weight:600}
+.fgRole .fgCount b{color:#3d2f08;font-size:1rem;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.fgSay b{display:block;font-size:.9rem;color:#436757;font-weight:630;margin:0 0 3px 4px}
+.fgWho{justify-content:flex-start;padding:9px 14px 9px 11px;min-height:68px}
+.fgWho>span,.fgSaid>span{flex:1;min-width:0}.fgWho .avatar,.fgSaid .avatar{flex:none}
+.fgSaid{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 13px;border-radius:17px;background:#e5efe2;color:#2f5140}
+.fgSaid .avatar{width:36px;height:36px;margin:0 5px;opacity:.75}
+.fgSaid b{display:block;font-size:1.03rem;font-weight:620;letter-spacing:-.015em;line-height:1.28}.fgSaid small{display:block;font-size:.93rem;line-height:1.35}
+.fgSaid>.icon{flex:none;width:22px;height:22px;padding:4px;border-radius:50%;background:#2e7d4f;color:#fff;stroke-width:3}
+.fgPick+.fgSaid,.fgSaid+.fgSaid,.fgSaid+.fgPick{margin-top:9px}
+.fgAim{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:#ffedbd;color:#6d5312}
+.fgKnown{background:#fff;border:1px solid #d5e1d7;border-radius:18px;padding:12px 16px 13px;margin-bottom:14px}
+.fgStage>h1:not(.skSr)+.fgKnown{margin-top:2px}
+.fgKnown h2{font-size:.95rem;letter-spacing:-.01em;color:#2a6a3f;margin:0 0 6px}
+.fgKnown ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.fgKnown li{display:flex;gap:9px;align-items:flex-start;font-size:1rem;line-height:1.36;color:#20372d}
+.fgKnown .icon{flex:none;width:19px;height:19px;padding:3px;margin-top:1px;border-radius:50%;background:#2e7d4f;color:#fff;stroke-width:3}
+.fgKnown+.fgAsks,.fgStage>.skSr+.fgAsks{margin-top:4px}
+.fgTurn+.fgAsks{margin-top:18px}
+.fgAsks>.fgLead{font-size:1.16rem;line-height:1.38;font-weight:560;color:#20372d;margin:2px 0 12px;text-wrap:balance}
+.fgNames{margin-top:16px}
+.fgTheories{gap:14px;margin-top:4px}
+.fgPile{background:#fff;border:1px solid #d5e1d7;border-radius:20px;padding:17px 18px 14px;margin-top:20px}
+.fgPile>div{display:flex;flex-wrap:wrap;gap:8px}
+.fgPile>div>i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#fdebd0;color:#a4480f}
+.fgPile>div>i.isPaid{background:#d8f3a9;color:#1f6a40}
+.fgPile p{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:13px;font-size:1.02rem;font-weight:600;color:#2f473b}
+.fgPile span{display:flex;align-items:center;gap:8px}
+.fgPile span i{width:13px;height:13px;border-radius:4px;background:#ee8a3a}.fgPile span i.isPaid{background:#2f7a58}
+
+/* Easy, medium and hard. The bars say it too, so it never depends on color. */
+.fgLevel{display:inline-flex;align-items:center;gap:8px;border-radius:20px;padding:4px 12px 4px 10px;font-size:.92rem;font-weight:660;letter-spacing:-.005em;line-height:1.35;text-transform:none;background:#d8f3a9;color:#1c5436}
+.fgLevel>i{display:flex;align-items:flex-end;gap:2.5px;height:13px}
+.fgLevel>i>i{width:4px;border-radius:2px;background:currentColor;opacity:.28}
+.fgLevel>i>i:nth-child(1){height:6px}.fgLevel>i>i:nth-child(2){height:9.500px}.fgLevel>i>i:nth-child(3){height:13px}
+.fgLevel>i>i.isOn{opacity:1}
+.fgLevel.isMedium{background:#ffe6a6;color:#6a4a05}
+.fgLevel.isHard{background:#ffd3bd;color:#8a3208}
+.fgLevels h3{flex-wrap:wrap;gap:6px 10px!important}
+.fgLevels h3>span:last-child{font-size:.95rem;font-weight:500;color:#5d7167;letter-spacing:-.005em}
+.clKicker .fgLevel{letter-spacing:-.005em}
+.clKicker .fgLevel>i{width:auto;height:13px;border-radius:0;background:none}
+.clKicker .fgLevel>i>i{width:4px;border-radius:2px;height:13px}.clKicker .fgLevel>i>i:nth-child(1){height:6px}.clKicker .fgLevel>i>i:nth-child(2){height:9.500px}
+.clKicker .fgAbout{letter-spacing:0;text-transform:none;font-size:.98rem;font-weight:560;color:#dcece4}
+
+/* What you'd bring them. Dark tiles are things Ramp sells, and the yellow one is a free idea. */
+.fgThing{width:44px;height:44px;flex:none;border-radius:13px;display:grid;place-items:center;background:#103f32;color:#c6f680}
+.fgThing.isFree{background:#ffe6a6;color:#6a4a05}
+.fgBring{justify-content:flex-start;padding:10px 13px 11px 11px;min-height:70px}
+.fgBring>span,.fgBrought>span{flex:1;min-width:0}
+.fgBrought{display:flex;align-items:center;gap:14px;background:#d8f3a9;border-radius:20px;padding:16px 17px;color:#17402c}
+.fgBrought b{display:block;font-size:1.22rem;font-weight:680;letter-spacing:-.025em;line-height:1.25}
+.fgBrought small{display:block;font-size:1.03rem;line-height:1.4;color:#2a5238;margin-top:2px}
+.fgStage>.fgBrought+.fgLearned{margin-top:12px}
+.fgWrap[data-at=bring] .fgStage>h1{font-size:clamp(1.45rem,6.55vw,2.35rem);margin:9px 0 11px}
+.fgTrue{background:#e6dfff;border-radius:20px;padding:14px 18px 16px;margin-top:12px;color:#2c2250}
+.fgTrue h2{display:flex;align-items:center;gap:9px;font-size:1.08rem;letter-spacing:-.02em;color:#3b2c73;margin:0 0 4px}
+.fgTrue p{font-size:1.05rem;line-height:1.46;color:#352a5c}
+
+/* The end. */
+.fgHero.isEnd h1:not(.skSr){font-size:clamp(1.85rem,8vw,2.6rem);padding:20px 22px 8px;flex-basis:100%}
+.fgHero.isEnd p{color:#dcece4;font-size:1.08rem;line-height:1.42;padding:0 0 20px 22px}
+.fgHero.isEnd .fgArt{margin-top:-14px;flex:.6 1 6.6rem}
+.fgStage>.fgScore{display:flex;align-items:center;gap:13px;background:#d8f3a9;border-radius:18px;padding:12px 16px;margin-top:12px;color:#17402c;font-size:1.05rem;line-height:1.38}
+.fgLearned{margin:12px 0 0;background:#fff;border:1px solid #d5e1d7;border-radius:20px;padding:4px 18px}
+.fgLearned>div{padding:11px 0}.fgLearned>div+div{border-top:1px solid #e3ebe4}
+.fgLearned dt{font-weight:660;color:#1e5740;font-size:1rem}
+.fgLearned dd{margin:3px 0 0;font-size:1.08rem;line-height:1.45;color:#22372a}
+.fgLearned q{display:block;font-weight:630;color:#12382f;margin-bottom:3px;quotes:"“" "”"}
+.fgStage>.fgLinks{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 28px;margin-top:14px}
+.fgLinks .clLink,.fgSkip .clLink{min-height:44px;padding:4px 8px}
+
+/* The front door. */
+.fgHome{width:min(100% - 88px,1080px);margin:0 auto;padding:clamp(20px,5vh,56px) 0 28px}
+.fgDoor{background:#103f32;border-radius:30px;color:#fff;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;isolation:isolate}
+.fgPitch{padding:clamp(30px,4vw,54px) 0 clamp(30px,4vw,54px) clamp(30px,4.4vw,60px)}
+.fgPitch h1{font-size:clamp(2.3rem,4.4vw,3.7rem);line-height:1.03;letter-spacing:-.055em;color:#fff;text-wrap:balance}
+.fgPitch>p{font-size:1.16rem;line-height:1.48;color:#dcece4;margin-top:14px}
+.fgPitch ol{list-style:none;margin:24px 0 28px;padding:0;display:grid;gap:14px}
+.fgPitch li{display:flex;gap:14px;align-items:flex-start}
+.fgPitch li>i{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;background:#ffffff1c;color:#d3f7a6;font-style:normal;font-weight:680;margin-top:3px}
+.fgPitch li span{color:#cfe3d8;font-size:1.04rem;line-height:1.38}
+.fgPitch li b{display:block;color:#fff;font-size:1.12rem;font-weight:650;letter-spacing:-.015em}
+.fgPitch .fgGo{max-width:340px;font-size:1.2rem;min-height:60px}
+.fgDoor .fgArt{align-self:stretch;display:grid;place-items:center;padding:12px 18px 12px 0}
+.fgSkip{text-align:center;margin-top:14px}
+.fgSkip .clLink{font-size:1rem}
+.fgMore{border:0!important;margin-top:8px}
+.fgMore .clExtras{margin-top:14px}
+
+@media(min-width:731px){
+ .fgDock{margin-top:0}
+ .fgWrap{padding-top:min(14px,1.4vh)}
+}
+@media(max-width:730px){
+ body.fgOn{--hdr:0px}
+ body.fgOn #header{display:none}
+ .fgHome{width:calc(100% - 24px);padding:12px 0 calc(18px + env(safe-area-inset-bottom))}
+ .fgDoor{display:flex;flex-direction:column;align-items:stretch;border-radius:24px}
+ .fgPitch{padding:24px 22px 0}
+ .fgPitch h1{font-size:clamp(2.05rem,9.6vw,2.6rem)}
+ .fgPitch>p{font-size:1.08rem;margin-top:10px}
+ .fgPitch ol{margin:18px 0 20px;gap:11px}
+ .fgPitch li span{font-size:1rem}.fgPitch li b{font-size:1.07rem}
+ .fgPitch .fgGo{max-width:none}
+ .fgDoor .fgArt{padding:6px 34px 8px}
+}
+@media(max-width:380px){.fgRole p{font-size:.91rem}.fgPips{gap:3px}.fgPips i{width:23px;height:23px}}
+@media(max-width:350px){
+ .fgWrap{width:calc(100% - 22px)}
+ .fgHero h1:not(.skSr){padding-left:17px}
+ .fgHero.isEnd p,.fgHero.isEnd h1:not(.skSr){padding-left:17px}
+ .fgParts>span{font-size:.86rem}.fgParts b{margin-right:2px}
+ .fgRole{gap:9px;padding-inline:9px}.fgRole b{font-size:1rem}.fgRole p{font-size:.9rem}
+ .fgSwap{gap:10px}.fgSwap>div{flex-basis:6.4rem}
+ .fgPitch li>i{width:28px;height:28px}
+}
+/* On a narrow phone the top bar keeps the name of the part. The four bars under it still show how far along you are. */
+@media(max-width:430px){.fgParts>span{font-size:.88rem;letter-spacing:-.012em}}
+@media(max-width:399px){.fgParts b i{display:none}}
+@media(max-width:380px){.fgPitch>.fgLoud{font-size:.92rem;gap:6px}}
+@media(max-width:345px){.fgParts b{display:none}}
+/* A phone's address bar and toolbar leave a short window. Keep the number and both choices on the screen together. */
+@media(max-width:730px) and (max-height:700px){
+ .fgBar{min-height:52px}.fgTop{padding-block:1px 6px}.fgStage{padding:6px 0 12px}
+ .fgHero h1:not(.skSr){font-size:clamp(1.45rem,6vw,1.75rem);padding-block:14px}
+ .fgReport{padding:11px 16px 4px;margin-top:10px}.fgReport dl>div{padding:7px 0}
+ .fgPick{min-height:60px;padding-block:8px}.fgPrompt{margin-bottom:8px}.fgDock{padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+ .fgSwap{padding:14px 12px 12px}.fgSwap .avatar{width:62px;height:62px}.fgSwap .isNow .avatar{width:76px;height:76px}.fgStage .fgSwap+h1{margin-top:16px}
+ .fgGoal{margin-top:13px;padding:12px 16px}
+ .fgMoney{margin-top:14px;padding-top:12px}
+}
+@media(max-width:730px) and (max-height:661px){
+ .fgSwap{padding:12px;flex-wrap:nowrap;gap:26px}.fgSwap>div{flex:0 0 auto}.fgSwap span{display:none}.fgSwap .avatar{width:44px;height:44px}.fgSwap .isNow .avatar{width:50px;height:50px;box-shadow:0 0 0 3px #fff,0 0 0 6px #f0c654}.fgSwap>svg{margin:0}.fgStage .fgSwap+h1{margin:11px 0 7px}.fgGoal{margin-top:9px;padding:9px 14px}.fgAim{width:38px;height:38px}
+ .fgStage>p,.fgGoal p,.fgPerson p{font-size:1.06rem;line-height:1.42}.fgStage>.fgSo{margin-top:10px;font-size:1rem;letter-spacing:-.015em}.fgTheories{gap:9px}
+ .fgWrap[data-at=bring] .fgStage>h1{margin:5px 0 8px}.fgWrap[data-at=bring] .fgKnown{padding:9px 14px 10px;margin-bottom:10px}.fgNames{margin-top:10px}.fgBring{min-height:58px;padding-block:6px 7px}.fgBring .fgThing{width:38px;height:38px}.fgBring small{line-height:1.28}
+ .fgBrought{padding:11px 14px}.fgWrap[data-at=bring] .fgLearned{padding-block:2px}.fgWrap[data-at=bring] .fgLearned>div{padding:8px 0}.fgWrap[data-at=bring] .fgLinks{margin-top:4px}
+}
+@media(max-width:730px) and (max-height:600px){
+ .fgStage h1:not(.skSr){font-size:1.75rem;margin:8px 0 9px}.fgHero h1:not(.skSr){font-size:clamp(1.4rem,6vw,1.75rem);margin:0}
+ .fgReport{padding:9px 15px 3px}.fgReport dl>div{padding:5px 0}.fgReport .isLeft dd{font-size:1.32rem}.fgMoney{margin-top:11px}.fgTrack{height:34px}.fgMoney dl>div{padding:7px 0}
+ .fgTheories .fgSay p{padding:8px 14px;font-size:1.03rem;line-height:1.36}
+ .fgDock.isPick{display:grid;grid-template-columns:1fr 1fr;gap:0 9px}
+ .isPick .fgPrompt{grid-column:1/-1}.isPick .fgPick{padding:8px 8px 8px 13px;gap:4px}.isPick .fgPick+.fgPick{margin-top:0}.isPick small{display:none}.isPick .fgPick b{font-size:1.05rem}
+}
+/* A short window gets smaller pictures, so the button still shows. */
+@media(max-width:730px) and (max-height:700px){.fgPitch{padding-top:18px}.fgPitch h1{font-size:1.9rem}.fgPitch ol{margin:13px 0 15px;gap:8px}.fgPitch li b{display:inline}.fgPitch li b:after{content:". "}.fgPitch .fgGo{min-height:54px}}
+@media(min-width:731px) and (max-height:760px){
+ .fgHome{padding-top:18px}.fgPitch{padding-block:28px}.fgPitch h1{font-size:clamp(2.2rem,3.9vw,2.95rem)}.fgPitch>p{margin-top:9px}
+ .fgPitch ol{margin:15px 0 18px;gap:8px}.fgPitch .fgGo{min-height:54px}
+}
+@media(max-width:350px) and (max-height:600px){
+ .fgPitch{padding:14px 17px 0}.fgPitch h1{font-size:1.58rem}.fgPitch>p{font-size:.98rem;line-height:1.38;margin-top:6px}
+ .fgPitch ol{margin:10px 0 12px;gap:6px}.fgPitch li{gap:10px}.fgPitch li span{font-size:.93rem;line-height:1.32}.fgPitch li b{font-size:.97rem}.fgPitch .fgGo{min-height:50px}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:730px){
+ .fgHome{padding-top:8px}.fgDoor{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.fgDoor .fgArt{padding:10px 16px 10px 0}
+ .fgPitch{padding:12px 0 12px 20px}.fgPitch h1{font-size:1.5rem}.fgPitch>p{display:none}
+ .fgPitch ol{margin:8px 0 10px;gap:4px}.fgPitch li>i{width:22px;height:22px;margin:0;font-size:.82rem}.fgPitch li span{font-size:.9rem;line-height:1.3}.fgPitch li b{font-size:.94rem}.fgPitch .fgGo{min-height:46px}
+}
+@media(min-width:731px) and (max-height:560px){
+ .fgHome{padding-top:10px}.fgPitch{padding-block:9px 12px}.fgPitch h1{font-size:1.9rem}.fgPitch>p{font-size:1.02rem;margin-top:6px}
+ .fgPitch ol{margin:10px 0 12px;gap:5px}.fgPitch li b{display:inline}.fgPitch li b:after{content:". "}.fgPitch li>i{width:25px;height:25px;margin:0;font-size:.9rem}.fgPitch .fgGo{min-height:50px}
+}
+@media(min-width:731px) and (max-height:440px){.fgPitch h1{font-size:1.55rem}.fgPitch>p{display:none}.fgPitch ol{margin-top:8px;gap:3px}.fgPitch li span{font-size:.95rem}.fgDoor .fgArt .grove-art{max-height:250px}}
+@media(prefers-reduced-motion:no-preference){
+ .fgStage{animation:cdRise .23s ease-out}
+ .fgWrap[data-at=talk] .fgStage{animation:none}
+ .fgParts>div>i>i{transition:width .3s}
+ .fgTrack>i{animation:fgGrow .45s ease-out both;transform-origin:left}
+ .fgTrack .fgShoot{animation-delay:.45s;animation-duration:.14s}.fgTrack .fgShoot.isOver{animation-delay:.59s;animation-duration:.4s}
+ .fgPast{animation:fgShow .25s 1s both}
+ .fgSwap .isNow{animation:fgIn .5s .12s cubic-bezier(.2,.9,.3,1.2) both}
+ .isNow .fgSay.isYou{animation:fgUp .22s ease-out both}
+ .isNow .fgSay:not(.isYou) p{animation:fgShow .22s .85s both}
+ .isNow .fgSay:not(.isYou) .fgDots{display:flex;gap:5px;position:absolute;left:0;bottom:0;background:#fff;border:1px solid #d5e1d7;border-radius:20px 20px 20px 6px;padding:16px 17px;animation:fgGone .1s .85s both}
+ .speaking .fgFace:before{content:"";position:absolute;inset:0 6px 5px 0;border-radius:50%;animation:fgTalk 1.1s ease-out infinite}
+ .fgDots i{width:8px;height:8px;border-radius:50%;background:#8aa396;animation:fgDot .7s infinite alternate}
+ .fgDots i:nth-child(2){animation-delay:.18s}.fgDots i:nth-child(3){animation-delay:.36s}
+ .isNow :is(.fgClue,.fgTip){animation:fgPop .3s 1.25s both}
+ .fgAsks.isLater{animation:fgShow .25s 1.7s both}
+ .fgWrap[data-at=talk] .fgDock{animation:fgShow .25s 1.7s both}
+ .fgPips i.isNew,.fgCount.isNew{animation:fgPop .3s 1.25s both}
+ @keyframes fgGrow{from{transform:scaleX(0)}}
+ @keyframes fgIn{from{opacity:0;transform:translateX(38px) scale(.8)}}
+ @keyframes fgUp{from{opacity:0;transform:translateY(14px)}}
+ @keyframes fgShow{from{opacity:0;visibility:hidden}}
+ @keyframes fgGone{to{opacity:0;visibility:hidden}}
+ @keyframes fgPop{from{opacity:0;visibility:hidden;transform:scale(.92)}}
+ @keyframes fgDot{to{opacity:.3}}
+ @keyframes fgTalk{from{box-shadow:0 0 0 3px #3d8f6399}to{box-shadow:0 0 0 12px #3d8f6300}}
+}
+/* A laptop window is wide and short. The two choices sit side by side and the picture shrinks, so the numbers above them stay in sight. */
+@media(min-width:731px) and (max-height:880px){
+ .fgBar{min-height:50px}.fgTop{padding-block:2px 6px}.fgStage{padding:8px 0 12px}.fgDock{padding-block:12px 14px}
+ .fgDock.isPick{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.isPick .fgPrompt{grid-column:1/-1}.isPick .fgPick{padding-left:15px;gap:6px}.isPick .fgPick+.fgPick{margin-top:0}
+ .fgHero:not(.isEnd) h1:not(.skSr){font-size:2.05rem;padding-block:16px}.fgHero:not(.isEnd) .fgArt .grove-art{width:82%;margin:4px auto 2px}
+}
+@media(min-width:731px) and (max-height:740px){
+ .fgWrap{padding-top:0}
+ .fgStage h1:not(.skSr){font-size:2.1rem;margin:8px 0 9px}.fgStage>p{line-height:1.42}
+ .fgHero:not(.isEnd) h1:not(.skSr){font-size:1.75rem;margin:0;padding-block:12px}.fgHero:not(.isEnd) .fgArt .grove-art{width:66%}
+ .fgReport{padding:9px 18px 3px;margin-top:9px}.fgReport h2{margin-bottom:3px}.fgReport dl>div{padding:6px 0}.fgReport .isLeft dd{font-size:1.35rem}
+ .fgMoney,.fgPile{margin-top:12px;padding-top:13px}.fgTrack{height:38px}.fgMoney dl>div{padding:7px 0}.fgPerson p{font-size:1.06rem;line-height:1.4}.fgStage>.fgSo{margin-top:11px}
+ .fgSwap{padding:12px}.fgSwap>div{gap:7px}.fgSwap .avatar{width:56px;height:56px}.fgSwap .isNow .avatar{width:66px;height:66px;box-shadow:0 0 0 4px #fff,0 0 0 7px #f0c654}.fgSwap>svg{margin-bottom:22px}.fgStage .fgSwap+h1{margin-top:13px}
+ .fgGoal{margin-top:11px;padding:10px 16px}.fgPick{min-height:58px;padding-block:8px}.fgGo{min-height:52px}.fgPrompt{margin-bottom:8px}
+ .fgBrought{padding:12px 16px}.fgWrap[data-at=bring] .fgLearned>div{padding:8px 0}.fgWrap[data-at=bring] .fgLinks{margin-top:6px}
+}
+/* A phone on its side. What happened goes on the left, and what you do about it on the right. */
+@media(orientation:landscape) and (max-height:520px){
+ body.fgOn{--hdr:0px}body.fgOn #header{display:none}
+ .fgWrap{width:min(100% - 32px,900px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 18px}
+ .fgTop{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px;padding-block:3px}.fgBar:last-child{grid-column:1/-1}.fgBar{min-height:50px}.fgRole{padding-block:4px}
+ .fgStage:last-child{grid-column:1/-1}.fgStage{padding:6px 0 14px}
+ .fgDock,.fgDock.isPick{display:block;position:sticky;top:62px;bottom:auto;align-self:start;margin:0;padding:10px 0 12px;background:none}
+ .isPick .fgPick+.fgPick{margin-top:9px}.isPick small{display:block}.isPick .fgPick{padding:8px 10px 9px 15px}
+ .fgStage h1:not(.skSr){font-size:1.8rem;margin:6px 0 8px}.fgHero h1:not(.skSr),.fgHero:not(.isEnd) h1:not(.skSr){font-size:1.6rem;margin:0;padding-block:10px}
+ .fgSwap{padding:10px 12px;flex-wrap:nowrap;gap:26px}.fgSwap>div{flex:0 0 auto}.fgSwap .avatar{width:40px;height:40px}.fgSwap .isNow .avatar{width:46px;height:46px;box-shadow:0 0 0 3px #fff,0 0 0 6px #f0c654}.fgSwap span{display:none}.fgSwap>svg{margin:0}.fgStage .fgSwap+h1{margin:10px 0 6px}
+ .fgParts>span{font-size:.86rem;margin-bottom:5px}.fgParts b{margin-right:2px}.fgGoal{margin-top:9px;padding:9px 14px}.fgStage>p,.fgGoal p,.fgPerson p{font-size:1.05rem;line-height:1.4}
+}
+
+/* On a short phone screen, a smaller picture lets the list of games show without scrolling. */
+@media(max-width:730px) and (max-height:760px){.clHome .clPhoto{height:clamp(104px,21vh,187px);margin-top:4px}.clHome .clPitch{padding-top:20px}.clHome .clPath{margin-top:16px}}

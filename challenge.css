@@ -1,0 +1,119 @@
+body[data-view=challenge] #main{background:#f4f7f2;color:#142f26}
+.cdWrap{margin:auto;width:min(100% - 80px,1040px);padding:clamp(24px,5vh,61px) 0 calc(32px + env(safe-area-inset-bottom))}
+.cdFull,.cdLink{color:#145440;font-size:.96rem;font-weight:650;gap:6px;border-radius:7px;min-height:39px}
+.cdFull{color:white;background:var(--pine);padding:0 16px;border-radius:12px;white-space:nowrap}
+.cdFull:hover,.cdGo:hover{background:#215c47}
+.cdLink:hover{text-decoration:underline;text-underline-offset:4px}
+.cdTop,.cdTop>div,.cdHero,.cdButtons,.cdPerson,.cdRow,.cdTools{display:flex;align-items:center}
+.cdTop,.cdRow{justify-content:space-between}
+.cdTop{margin-bottom:14px;min-height:40px;color:#54675e;font-weight:600}
+.cdTop>div{gap:10px}
+.cdTop>div span{font-size:.83rem;font-weight:550;border-bottom:3px solid #d5e0d8;color:#597067;padding:9px 0;min-width:74px;text-align:center}
+.cdTop>div .cdOn{color:var(--pine);font-weight:700;border-color:#489265}
+.cdStage:focus{outline:none}
+.cdHero{background:#103f32;border-radius:29px;color:#fff;overflow:hidden;padding:clamp(32px,4vw,58px) 0 clamp(32px,4vw,58px) clamp(32px,4vw,58px);isolation:isolate;position:relative}
+.cdCopy{width:56%;position:relative;z-index:1}
+.cdTag,.cdNumber span{font-size:.85rem;line-height:1.4;font-weight:680;letter-spacing:.045em;color:#4a695b;text-transform:uppercase}
+.cdHero .cdTag{color:#caf28b}
+.cdWrap h1{font-size:clamp(2.25rem,4.25vw,3.65rem);letter-spacing:-.052em;line-height:1.07;margin:14px 0 20px;color:inherit;text-wrap:balance}
+.cdCopy p,.cdStage p{font-size:1.06rem;line-height:1.5;letter-spacing:-.005em}
+.cdCopy p{max-width:432px;color:#e4f1e6;font-size:1.16rem}
+.cdArt{width:50%;position:absolute;right:-2%;top:0;height:100%;display:grid;place-items:center}
+.cdArt:before,.cdArt:after{content:"";position:absolute;width:91%;aspect-ratio:1;border-radius:50%;background:#184e40;z-index:-1}
+.cdArt:after{width:74%;background:#225945}
+.cdArt .grove-art{width:107%;height:auto;filter:drop-shadow(0 12px 9px #031a153a)}
+.cdPanel{padding:clamp(28px,3.5vw,48px);background:white;border:1px solid #dbe6dc;border-radius:26px;box-shadow:0 5px 18px #112f2705}
+.cdPanel h1{font-size:clamp(2rem,3.7vw,3.15rem);margin:13px 0 30px}
+.cdAsk{display:grid;grid-template-columns: .92fr 1.4fr;gap:clamp(22px,4vw,55px);margin-top:18px;padding-block:clamp(23px,3.5vw,38px)}
+.cdNumber{border-right:1px solid #dbe6dc;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.cdNumber strong{font-size:clamp(2.75rem,5vw,4rem);letter-spacing:-.05em;color:var(--pine);line-height:1.12}
+.cdPerson{gap:15px;align-items:flex-start}
+.cdPerson b,.cdCall label,.cdAdvice b{display:block;font-size:.94rem;color:#365747;margin-bottom:4px}
+.cdPerson p{font-size:1.12rem;font-weight:550;line-height:1.4}
+.cdButtons{flex-wrap:wrap;gap:12px;margin-top:26px}
+.cdAsk .cdButtons{margin-top:19px}
+.cdGo,.cdAlt,.cdQuestion{min-height:50px;border-radius:14px;padding:12px 20px;font-size:1rem;font-weight:630;line-height:1.4;background:#103f32;color:white}
+.cdAlt,.cdQuestion{background:white;color:#103f32;border:1px solid #c9d9cf}
+.cdAlt:hover,.cdQuestion:hover{background:#ecf7e4;border-color:#8fbba3}
+.cdAsk .cdGo{background:#c6f680;color:#133b30;flex:1}
+.cdAsk .cdGo:hover{background:#b0ec5e}
+.cdAsk .cdAlt{flex:1.1}
+.cdFine,.cdEnd{text-align:center;color:#5d7167;font-size:.85rem;line-height:1.45;margin:23px 0 0;text-wrap:balance}
+.cdEnd{font-size:1rem;color:#1c513f;font-weight:600}
+.cdGrid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,4vw,55px);align-items:start}
+.cdLedger,.cdChecks{background:#f4f7f3;border-radius:18px;padding:8px 21px}
+.cdRow{font-size:1rem;min-height:49px;gap:14px;border-bottom:1px solid #dce5dc}
+.cdRow:last-child{border:0}
+.cdRow strong{font-size:1.12rem;font-variant-numeric:tabular-nums}
+.cdAlert strong{color:#a63e10}
+.cdMark strong{color:#1a6144}
+.cdWrap .cdHint,.cdStage details p,.cdChecks p{color:#415b4f;margin-top:16px;font-size:1rem}
+.cdStage details{margin-top:16px}
+.cdStage summary{cursor:pointer;color:#185a3d;font-weight:610}
+.cdTools{flex-wrap:wrap;justify-content:center;gap:10px 27px;margin-top:13px}
+.cdCall{max-width:825px;margin:auto}
+.cdCall .cdPerson{background:#eff6ed;border-radius:17px;padding:22px}
+.cdCall .cdQuote{font-size:clamp(1.65rem,3vw,2.45rem)}
+.cdQuestions{display:grid;gap:10px;margin:24px 0 10px}
+.cdQuestion{text-align:left;justify-content:space-between;font-weight:550}
+.cdQuestion:after{content:'›';font-size:1.4rem;line-height:1}
+.cdCall form{margin-top:24px}
+.cdCall textarea{width:100%;display:block;padding:13px 15px;font:inherit;line-height:1.5;border:1px solid #97ad9e;border-radius:13px;color:var(--ink);resize:vertical}
+.cdCall small{display:block;color:#51665e;margin-top:15px;line-height:1.4}
+.cdAdvice{margin-top:22px;padding-left:20px;border-left:3px solid #a3d971}
+.cdAdvice p{font-size:1.04rem}
+.cdChecks{padding:24px}
+.cdChecks h2{font-size:1.25rem;letter-spacing:-.035em}
+.cdChecks button{margin-top:14px}
+@media (min-width:741px) and (max-width:920px){
+ .cdWrap{width:calc(100% - 48px)}
+ .cdAsk{grid-template-columns:1fr 1.6fr;padding:23px;gap:16px}.cdNumber span{font-size:.75rem}.cdAsk button{padding:10px 11px;font-size:.93rem}
+}
+@media(max-width:740px){
+ .cdWrap{width:calc(100% - 32px);padding-top:11px}.cdTop>div{gap:6px}.cdTop{font-size:.83rem;margin-bottom:10px}.cdTop>div span{font-size:.76rem;min-width:48px;padding-block:7px}
+ #header .cdFull{font-size:min(.86rem,calc(2vw + 8px));min-height:37px;padding:0 10px}.cdFull svg{display:none}
+ .cdHero{display:grid;padding:23px 22px 6px;border-radius:21px}
+ .cdCopy{width:100%}.cdTag,.cdNumber span{font-size:.73rem}
+ .cdWrap h1{font-size:clamp(1.83rem,7.55vw,2.3rem);margin:10px 0 12px;line-height:1.05}
+ .cdCopy p,.cdStage p,.cdPerson p,.cdStage .cdHint,.cdStage details p,.cdChecks p{font-size:.96rem;line-height:1.42}
+ .cdArt{position:relative;right:auto;margin:0 auto;width:100%;height:clamp(114px,18vh,181px);place-self:center}
+ .cdArt:before,.cdArt:after{width:min(86%,295px);top:3%}.cdArt:after{width:min(66%,210px);top:19%}
+ .cdArt .grove-art{width:auto;height:100%;max-width:100%;position:absolute}
+ .cdPanel{padding:22px 19px;border-radius:20px}.cdPanel h1{margin-bottom:19px}
+ .cdAsk{grid-template-columns:minmax(0,1fr);margin-top:12px;gap:16px;padding:17px 18px 18px}
+ .cdNumber{flex-direction:row;align-items:center;justify-content:space-between;border:0;border-bottom:1px solid #dbe6dc;padding-bottom:10px}
+ .cdNumber strong{font-size:2.1rem}.cdNumber span{max-width:158px}
+ .cdPerson{gap:12px}.cdPerson .avatar{width:41px;height:41px}.cdPerson b{font-size:.82rem;margin-bottom:3px}
+ .cdButtons,.cdAsk .cdButtons{gap:9px;margin-top:17px}.cdGo,.cdAlt,.cdQuestion{min-height:47px;font-size:.94rem;padding:10px 14px}
+ .cdButtons>*{width:100%}.cdAsk .cdButtons>*{font-size:.88rem;padding:9px 5px}
+ .cdAsk .cdAlt{flex:1.3}.cdGrid{grid-template-columns:1fr;gap:19px}
+ .cdLedger,.cdChecks,.cdCall .cdPerson{padding:13px 15px}.cdLedger{padding-block:5px}
+ .cdRow{font-size:.92rem;min-height:39px}.cdRow strong{font-size:.99rem}
+ .cdLink{font-size:.9rem}.cdTools{gap:0 17px}
+ .cdFine{font-size:.76rem;margin-top:16px}
+ .cdQuestions{margin-top:16px}.cdCall .cdQuote{font-size:1.55rem}
+}
+@media(max-width:385px){
+ .cdTop>div span{min-width:42px}.cdWrap{width:calc(100% - 22px)}
+ .cdAsk .cdAlt{font-size:.8rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .cdStage{animation:cdRise .23s ease-out}
+ @keyframes cdRise{from{opacity:.6;transform:translateY(7px)}}
+}
+.cdRead{height:31px;width:34px;margin:-6px 0 -6px 6px;border-radius:50%;vertical-align:middle;color:#246247}
+.cdRead.speaking,.cdRead:hover{background:#d4efba}
+.cdPerson>div,.cdQuestions,.cdCall{min-width:0}
+.cdStage .cdQuote,.cdStage p{overflow-wrap:anywhere}
+@media(min-width:741px){.cdArt .grove-art{max-height:100%;width:99%}.cdArt{right:-.2%}}
+@media(min-width:741px){
+ .cdArt{width:44%;right:0}
+ .cdCopy{width:54%}
+ .cdHero h1{font-size:clamp(2.1rem,4.16vw,3.3rem)}
+ .cdArt .grove-art{width:100%;max-height:96%}
+ .cdArt:before{width:98%}
+ .cdArt:after{width:81%}
+}
+@media(max-width:740px){
+ .cdCopy p,.cdStage p,.cdPerson p,.cdStage .cdHint,.cdStage details p,.cdChecks p{font-size:1rem}
+}
