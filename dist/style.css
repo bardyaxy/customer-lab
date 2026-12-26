@@ -364,3 +364,5 @@ summary{font-weight:600;cursor:pointer;font-size:.96rem;padding:4px 0}
  .practicebar .ib{width:27px}
  .practicebar .inline{font-size:.84rem}
 }
+/* An iPhone zooms the whole page when you tap a box with text under 16px. */
+@supports (-webkit-touch-callout:none){input:not([type=range]),select,textarea{font-size:max(16px,1rem)!important}}

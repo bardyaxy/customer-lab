@@ -2,12 +2,16 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {load,dist,index,src}=require('./harness.cjs');
 // A recording file loads when its game opens, so the page itself doesn't name it. voices.test.cjs checks what's in each one.
-const files=fs.readdirSync(dist).filter(f=>!/^sound[a-z]+\.js$/.test(f)),read=f=>fs.readFileSync(path.join(dist,f),'utf8'),all=files.map(read).join('\n');
+const files=fs.readdirSync(dist).filter(f=>!/^sound[a-z]+\.js$/.test(f)),read=f=>fs.readFileSync(path.join(dist,f),'utf8'),all=files.filter(f=>f!=='card.png').map(read).join('\n');
 
 // 1. The page loads only its own files, and every file is used.
 const used=[...index.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1]).filter(u=>!u.startsWith('data:')&&u!=='./');
 for(const u of used)assert(files.includes(u),'index.html asks for '+u);
-for(const f of files)assert(f==='index.html'||used.includes(f),f+' is never loaded');
+// The one picture is for link previews. A message app asks for it by its full address, and the site itself never does.
+const card=index.match(/<meta property="og:image" content="([^"]+)"/)?.[1];assert(card?.startsWith('https://')&&card.endsWith('/card.png'),'no picture for link previews');
+assert(card.startsWith(index.match(/<meta property="og:url" content="([^"]+)"/)[1]),'the picture and the page have different addresses');
+const png=fs.readFileSync(path.join(dist,'card.png'));assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630]);assert(png.length<300000,'the picture is too big for some message apps');
+for(const f of files)assert(f==='index.html'||f==='card.png'||used.includes(f),f+' is never loaded');
 assert.equal(new Set(used).size,used.length,'a file loads twice');
 assert.equal(used.filter(u=>u.endsWith('.js')).at(-1),'practice.js');
 
