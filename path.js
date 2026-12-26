@@ -164,7 +164,7 @@ const learningPath=(()=>{
    '<details class="clMore fgMore"><summary>More to explore</summary>'+
    '<div class="clExtras">'+btn('nav:company','<span class="clArt">'+groveArt('sale')+'</span><span><b>Run the company</b><small>'+(days===30?'You closed the month. Look back at your choices.':days?'You’re on day '+Math.min(30,days+(memory.april.pending?0:1))+' of 30.':'Thirty days at a tea brand, from hiring to closing the books.')+'</small></span>','clExtra')+
    panel('map','<span class="clFaces">'+['vp','am','rep'].map(r=>avatar(r,42)).join('')+'</span><span><b>Org chart</b><small>Who does the work, who decides, and who feels it.</small></span>','clExtra')+'</div>'+
-   '<p class="clDisclaimer ezFoot">'+btn('voicePrefs','Voices','clLink')+btn('progress','My progress','clLink')+btn('nav:words','Finance words','clLink')+btn('nav:library','Search everything','clLink')+'</p></details><p class="clDisclaimer ezMadeUp">An independent project. Not made or endorsed by Ramp or NetSuite. The companies, people and numbers are made up. The voices are AI.</p></div>'
+   '<p class="clDisclaimer ezFoot">'+(voicePlayer.can?btn('voices','Voices are '+(voicePlayer.isOn()?'on':'off'),'clLink'):'')+btn('progress','My progress','clLink')+btn('nav:words','Finance words','clLink')+btn('nav:library','Search everything','clLink')+'</p></details><p class="clDisclaimer ezMadeUp">An independent project. Not made or endorsed by Ramp or NetSuite. The companies, people and numbers are made up. The voices are AI.</p></div>'
  }
  const card=(k,art,name,text,state='')=>{const cap='<span class="ezPic">'+art+'</span><span class="ezCap"><b>'+name+'</b><small>'+text+'</small>'+(state?'<em>'+state+'</em>':'')+'</span>';return k==='map'?panel('map',cap,'ezCard'):btn(k,cap,'ezCard')};
  const tick=on=>on?icon('check',14)+'Done':'';
@@ -194,7 +194,7 @@ const learningPath=(()=>{
   ['chart','Money and impact',[
    ['nav:levers','Growth lab','Test what really delays the close'],['learn:impact:coding','Business impact','Link everyday work to decisions'],['learn:math:receipts','Money lessons','Work through the assumptions'],['nav:calc','Impact calculator','Change the numbers and check the math']]],
   ['save','Your history',[
-   ['nav:review','Study history','Bookmarks, missed cases and past calls'],['nav:reviews','Call debriefs','Notes from your account meetings'],['progress','My progress','What you’ve finished so far'],['voicePrefs','Voices','Pick who sounds like who']]]
+   ['nav:review','Study history','Bookmarks, missed cases and past calls'],['nav:reviews','Call debriefs','Notes from your account meetings'],['progress','My progress','What you’ve finished so far']]]
  ];
  const entries=rows=>'<div class="clEntries">'+rows.map(([k,n,d])=>{const cap='<span><b>'+safe(n)+'</b><small>'+safe(d)+'</small></span>';return k.split(':')[0]==='map'?panel('map',cap,'clEntry',k.length>3?'data-record="'+k.slice(4)+'"':''):btn(k,cap,'clEntry')}).join('')+'</div>';
  function results(term=''){

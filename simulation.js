@@ -220,7 +220,7 @@ const simulator=(()=>{
   const existing=$('svFeed')?.scrollTop;
   main.innerHTML=`<div class="wrap simulator"><div class="pagetop"><div><h1>${round.ended?'Call review':'Discovery room'}</h1>
   <div class="svSub">${round.ended?'See what you found, and try the parts you missed.':'Two people, one complaint. Ask both of them and find what’s behind it.'}</div></div>
-  <div class="svActions">${round.ended?button('transcript',icon('chat',17)+'Transcript','outline'):button('settings',icon('sound',17)+'Voices','outline')}${button('new',icon('shuffle',17)+'New case',round.ended?'lime':'outline')}</div></div>
+  <div class="svActions">${round.ended?button('transcript',icon('chat',17)+'Transcript','outline'):''}${button('new',icon('shuffle',17)+'New case',round.ended?'lime':'outline')}</div></div>
   ${round.ended?debrief():live()}</div>`;
   if($('svFeed')){$('svFeed').scrollTop=bottom?(round.steps.length?$('svFeed').scrollHeight:0):existing||0;resizeText()}
  }
@@ -394,7 +394,7 @@ const simulator=(()=>{
   if(e.target.id==='simText'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(e.target.value)}
  });
  document.addEventListener('submit',e=>{
-   if(e.target.id==='simAsk'){e.preventDefault();send($('simText').value)}
+   if(e.target.id==='simAsk'){e.preventDefault();const box=$('simText');if(box.value.trim())send(box.value);else box.focus()}
    if(e.target.id==='svLast'){
     e.preventDefault();const f=new FormData(e.target);
     round.pick=f.get('diagnosis');round.action=f.get('action');round.plan=f.get('plan');

@@ -122,7 +122,7 @@ body[data-view=game] main{background:#f4f7f2;color:var(--ink);scrollbar-gutter:a
 .fgSay.isYou p{background:#103f32;border-color:#103f32;color:#fff;border-radius:20px 20px 6px 20px}
 .fgClue{display:flex;align-items:center;gap:13px;background:#d8f3a9;border-radius:18px;padding:13px 17px;color:#17402c}
 .fgClue>.icon{width:34px;height:34px;padding:7px;border-radius:50%;background:#2e7d4f;color:#fff}
-.fgClue p{color:#17402c;font-size:1.08rem;line-height:1.38;font-weight:560}
+.fgClue p{color:#17402c;font-size:1.08rem;line-height:1.38;font-weight:560;text-wrap:pretty}
 .fgClue b{display:block;font-size:.95rem;font-weight:660;color:#2a6a3f}
 .fgTip{background:#fdebd0;border-radius:18px;padding:13px 17px}
 .fgTip p{font-size:1.06rem;line-height:1.42;color:#5f3d0c}
@@ -147,7 +147,7 @@ body[data-view=game] main{background:#f4f7f2;color:var(--ink);scrollbar-gutter:a
 .fgStage>h1:not(.skSr)+.fgKnown{margin-top:2px}
 .fgKnown h2{font-size:.95rem;letter-spacing:-.01em;color:#2a6a3f;margin:0 0 6px}
 .fgKnown ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
-.fgKnown li{display:flex;gap:9px;align-items:flex-start;font-size:1rem;line-height:1.36;color:#20372d}
+.fgKnown li{display:flex;gap:9px;align-items:flex-start;font-size:1rem;line-height:1.36;color:#20372d;text-wrap:pretty}
 .fgKnown .icon{flex:none;width:19px;height:19px;padding:3px;margin-top:1px;border-radius:50%;background:#2e7d4f;color:#fff;stroke-width:3}
 .fgKnown+.fgAsks,.fgStage>.skSr+.fgAsks{margin-top:4px}
 .fgTurn+.fgAsks{margin-top:18px}
